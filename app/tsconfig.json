@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* rigor — o núcleo depende disso pra pegar erro de data e de estado antes de rodar */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "verbatimModuleSyntax": true,
+
+    "types": ["vite/client", "vitest/globals"],
+    "baseUrl": ".",
+    "paths": {
+      "@nucleo/*": ["src/nucleo/*"],
+      "@dados/*": ["src/dados/*"],
+      "@ui/*": ["src/ui/*"],
+      "@telas/*": ["src/telas/*"],
+      "@estado/*": ["src/estado/*"],
+      "@servicos/*": ["src/servicos/*"]
+    }
+  },
+  "include": ["src", "qa"]
+}

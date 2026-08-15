@@ -1,0 +1,78 @@
+.avisos-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  font-size: var(--t-peq);
+  color: var(--texto-2);
+}
+
+.aviso-linha {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--e-3);
+  align-items: start;
+  padding: var(--e-2) 0;
+}
+.aviso-lido { opacity: 0.62; }
+
+.aviso-simbolo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-m);
+  flex-shrink: 0;
+  margin-top: var(--e-1);
+}
+.aviso-nivel-critica { background: var(--urgente-suave); color: var(--urgente); }
+.aviso-nivel-alta { background: var(--alerta-suave); color: var(--alerta); }
+.aviso-nivel-media { background: var(--info-suave); color: var(--info); }
+.aviso-nivel-baixa { background: var(--superficie-2); color: var(--texto-2); }
+
+.aviso-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: var(--toque-min);
+  justify-content: center;
+  padding: var(--e-1) var(--e-2) var(--e-1) 0;
+  border-radius: var(--r-p);
+  text-align: left;
+  min-width: 0;
+}
+.aviso-corpo:hover { background: var(--cartao-hover); }
+.aviso-linha-titulo { font-weight: var(--p-semi); overflow-wrap: anywhere; }
+.aviso-linha-mensagem { font-size: var(--t-peq); color: var(--texto-2); overflow-wrap: anywhere; }
+.aviso-linha-quando { font-size: var(--t-legenda); color: var(--texto-3); }
+
+.aviso-acoes { display: flex; gap: 2px; }
+
+.aviso-adiar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  padding-top: var(--e-2);
+}
+
+/* ────────────────────────────────── alcance dos lembretes ──── */
+
+.alcance { display: flex; flex-direction: column; gap: var(--e-3); }
+.alcance li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-2);
+  font-size: var(--t-peq);
+  color: var(--texto-2);
+}
+.alcance li svg { margin-top: 2px; flex-shrink: 0; }
+.alcance-ok svg { color: var(--sucesso); }
+.alcance-parcial svg { color: var(--info); }
+.alcance-nao svg { color: var(--alerta); }
+.alcance strong { color: var(--texto); }
+
+@media (max-width: 420px) {
+  .aviso-linha { grid-template-columns: auto 1fr; }
+  .aviso-acoes { grid-column: 2; justify-content: flex-end; }
+}

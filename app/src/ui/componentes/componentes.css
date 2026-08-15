@@ -1,0 +1,403 @@
+/* ============================================================================
+   COMPONENTES — a biblioteca. Todo valor vem de tokens.css.
+   ============================================================================ */
+
+/* ─────────────────────────────────────────────────────────── cartão ──── */
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--r-g);
+  padding: var(--e-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+.cartao-cabeca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+.cartao-cabeca h2,
+.cartao-cabeca h3 { font-size: var(--t-h3); font-weight: var(--p-semi); }
+.cartao-sem-borda { border: none; background: transparent; padding: 0; }
+
+/* ─────────────────────────────────────────────────────────── botões ──── */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: var(--toque-min);
+  padding: 0 var(--e-4);
+  border-radius: var(--r-m);
+  font-size: var(--t-peq);
+  font-weight: var(--p-semi);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--d-rapida) var(--curva),
+    border-color var(--d-rapida) var(--curva),
+    color var(--d-rapida) var(--curva),
+    transform var(--d-rapida) var(--curva);
+}
+.botao:active:not(:disabled) { transform: scale(0.98); }
+.botao:disabled { opacity: 0.45; }
+
+.botao-principal { background: var(--cor); color: var(--texto-sobre-cor); }
+.botao-principal:hover:not(:disabled) { background: var(--cor-forte); }
+
+.botao-secundario {
+  background: var(--superficie);
+  color: var(--texto);
+  border-color: var(--borda-forte);
+}
+.botao-secundario:hover:not(:disabled) { background: var(--cartao-hover); }
+
+.botao-discreto { background: transparent; color: var(--texto-2); }
+.botao-discreto:hover:not(:disabled) { background: var(--cartao-hover); color: var(--texto); }
+
+.botao-perigo { background: transparent; color: var(--erro); border-color: var(--erro); }
+.botao-perigo:hover:not(:disabled) { background: var(--erro-suave); }
+
+.botao-largo { width: 100%; }
+.botao-so-icone { padding: 0; width: var(--toque-min); }
+
+/* botão de texto: alvo de toque preservado por padding, não por altura visual */
+.botao-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: var(--toque-min);
+  padding: var(--e-2) var(--e-2);
+  margin: calc(var(--e-2) * -1) calc(var(--e-2) * -1);
+  border-radius: var(--r-p);
+  color: var(--cor);
+  font-size: var(--t-peq);
+  font-weight: var(--p-semi);
+}
+.botao-texto:hover { background: var(--cor-suave); }
+
+/* ────────────────────────────────────────────────── selos e pontos ──── */
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px var(--e-2);
+  border-radius: var(--r-total);
+  font-size: var(--t-rotulo);
+  font-weight: var(--p-semi);
+  letter-spacing: var(--ls-rotulo);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.selo-urgente { background: var(--urgente-suave); color: var(--urgente); }
+.selo-importante { background: var(--importante-suave); color: var(--importante); }
+.selo-normal { background: var(--normal-suave); color: var(--normal); }
+.selo-info { background: var(--info-suave); color: var(--info); }
+.selo-sucesso { background: var(--sucesso-suave); color: var(--sucesso); }
+
+/*
+ * O ponto colorido NUNCA aparece sozinho: o §44 do PDF e o §21 do prompt 02
+ * proíbem depender só de cor. Ele sempre acompanha um texto que diz o mesmo.
+ */
+.ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-total);
+  flex-shrink: 0;
+}
+.ponto-urgente { background: var(--urgente); }
+.ponto-importante { background: var(--importante); }
+.ponto-normal { background: var(--normal); }
+.ponto-info { background: var(--info); }
+
+/* ─────────────────────────────────────────────────── estado vazio ──── */
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-8) var(--e-4);
+  text-align: center;
+  color: var(--texto-2);
+}
+.vazio-simbolo { color: var(--texto-3); margin-bottom: var(--e-1); }
+.vazio-titulo { font-weight: var(--p-semi); color: var(--texto); }
+.vazio-sub { font-size: var(--t-peq); max-width: 34ch; }
+
+/* ──────────────────────────────────────────────────── esqueleto ──── */
+
+.esqueleto {
+  border-radius: var(--r-p);
+  background: linear-gradient(
+    90deg,
+    var(--esqueleto-1) 25%,
+    var(--esqueleto-2) 50%,
+    var(--esqueleto-1) 75%
+  );
+  background-size: 200% 100%;
+  animation: esqueleto-desliza 1.4s linear infinite;
+}
+@keyframes esqueleto-desliza {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ────────────────────────────────────────────────────────── avisos ──── */
+
+.pilha-avisos {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: var(--z-aviso);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  width: min(440px, calc(100vw - var(--e-8)));
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .pilha-avisos { bottom: var(--e-6); left: var(--e-6); transform: none; }
+}
+
+.aviso {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-m);
+  background: var(--superficie-alta);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-m);
+  font-size: var(--t-peq);
+  animation: aviso-entra var(--d-media) var(--curva);
+}
+.aviso-texto { flex: 1; min-width: 0; }
+.aviso-ok .aviso-marca { color: var(--sucesso); }
+.aviso-info .aviso-marca { color: var(--info); }
+.aviso-atencao { border-color: var(--alerta); }
+.aviso-atencao .aviso-marca { color: var(--alerta); }
+
+@keyframes aviso-entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ────────────────────────────────────────── folha e sobreposição ──── */
+
+.veu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-folha);
+  background: var(--veu);
+  animation: surge var(--d-media) var(--curva);
+}
+@keyframes surge { from { opacity: 0; } to { opacity: 1; } }
+
+.folha {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-modal);
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: var(--e-3) var(--e-4) calc(var(--e-6) + env(safe-area-inset-bottom));
+  background: var(--superficie-alta);
+  border-radius: var(--r-gg) var(--r-gg) 0 0;
+  box-shadow: var(--sombra-g);
+  animation: folha-sobe var(--d-media) var(--curva);
+}
+@keyframes folha-sobe {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+.folha-alca {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto var(--e-4);
+  border-radius: var(--r-total);
+  background: var(--borda-forte);
+}
+.folha h2 { font-size: var(--t-h3); margin-bottom: var(--e-3); }
+
+/* no computador a folha vira caixa centrada — deslizar de baixo não faz sentido */
+@media (min-width: 900px) {
+  .folha {
+    left: 50%;
+    bottom: auto;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(520px, calc(100vw - var(--e-12)));
+    border-radius: var(--r-g);
+    animation: caixa-surge var(--d-media) var(--curva);
+    padding: var(--e-6);
+  }
+  @keyframes caixa-surge {
+    from { opacity: 0; transform: translate(-50%, -46%) scale(0.98); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  .folha-alca { display: none; }
+}
+
+.folha-opcoes { display: flex; flex-direction: column; gap: var(--e-1); }
+.folha-opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  width: 100%;
+  min-height: var(--toque-min);
+  padding: var(--e-3);
+  border-radius: var(--r-m);
+  font-size: var(--t-corpo);
+  font-weight: var(--p-medio);
+  text-align: left;
+  color: var(--texto);
+  transition: background-color var(--d-rapida) var(--curva);
+}
+.folha-opcao:hover { background: var(--cartao-hover); }
+.folha-opcao-simbolo { color: var(--cor); }
+
+/* ─────────────────────────────────────────────────── formulários ──── */
+
+.campo { display: flex; flex-direction: column; gap: var(--e-2); }
+.campo-rotulo {
+  font-size: var(--t-rotulo);
+  font-weight: var(--p-semi);
+  letter-spacing: var(--ls-rotulo);
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  min-height: var(--toque-min);
+  padding: var(--e-3);
+  /* 16px: abaixo disso o iOS dá zoom sozinho ao focar o campo */
+  font-size: 16px;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--r-m);
+  transition: border-color var(--d-rapida) var(--curva), box-shadow var(--d-rapida) var(--curva);
+}
+.campo textarea { min-height: 88px; resize: vertical; line-height: var(--lh-corpo); }
+.campo input:focus-visible,
+.campo textarea:focus-visible,
+.campo select:focus-visible {
+  outline: none;
+  border-color: var(--cor);
+  box-shadow: 0 0 0 3px var(--cor-suave);
+}
+.campo input::placeholder,
+.campo textarea::placeholder { color: var(--texto-3); }
+.campo-erro { color: var(--erro); font-size: var(--t-peq); }
+.campo-dica { color: var(--texto-3); font-size: var(--t-peq); }
+
+/* escolha em fileira: "hoje / amanhã / outro dia", níveis, etc. */
+.fileira-escolhas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+.escolha {
+  min-height: var(--toque-min);
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--r-m);
+  border: 1.5px solid var(--borda);
+  background: var(--superficie);
+  color: var(--texto-2);
+  font-size: var(--t-peq);
+  font-weight: var(--p-medio);
+  transition:
+    background-color var(--d-rapida) var(--curva),
+    border-color var(--d-rapida) var(--curva),
+    color var(--d-rapida) var(--curva);
+}
+.escolha:hover { border-color: var(--borda-forte); }
+.escolha[aria-pressed='true'] {
+  background: var(--cor-suave);
+  border-color: var(--cor-contorno);
+  color: var(--cor-forte);
+  font-weight: var(--p-semi);
+}
+
+/* interruptor */
+.interruptor-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  min-height: var(--toque-min);
+  padding: var(--e-2) 0;
+}
+.interruptor-linha + .interruptor-linha { border-top: 1px solid var(--borda); }
+.interruptor-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.interruptor-texto small { color: var(--texto-3); font-size: var(--t-legenda); }
+
+/*
+ * O interruptor: 46×28 de desenho, 46×44 de ALVO.
+ *
+ * A medição em 12 larguras pegou os 28px de altura — abaixo do mínimo. O
+ * padding vertical cresce o alvo sem mexer no visual; o trilho vira um filho
+ * posicionado, e não o próprio botão.
+ */
+.interruptor {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  min-height: var(--toque-min);
+  padding: 8px 0;
+  background: none;
+}
+.interruptor::before {
+  content: '';
+  display: block;
+  width: 46px;
+  height: 28px;
+  border-radius: var(--r-total);
+  background: var(--borda-forte);
+  transition: background-color var(--d-media) var(--curva);
+}
+.interruptor::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-total);
+  background: var(--superficie);
+  box-shadow: var(--sombra-p);
+  transition: transform var(--d-media) var(--curva);
+}
+.interruptor[aria-checked='true']::before { background: var(--cor); }
+.interruptor[aria-checked='true']::after { transform: translateX(18px); }
+
+/* ────────────────────────────────────────────── barra de progresso ──── */
+
+.barra-progresso {
+  height: 6px;
+  border-radius: var(--r-total);
+  background: var(--superficie-2);
+  overflow: hidden;
+}
+.barra-progresso-preenchida {
+  height: 100%;
+  border-radius: var(--r-total);
+  background: var(--cor);
+  transition: width var(--d-lenta) var(--curva);
+}
+
+/* ───────────────────────────────────────────────────────── listas ──── */
+
+.lista { display: flex; flex-direction: column; }
+.lista > * + * { border-top: 1px solid var(--borda); }

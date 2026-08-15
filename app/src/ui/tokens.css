@@ -1,0 +1,141 @@
+/* ============================================================================
+   TOKENS — fonte única de cor, espaço, tipografia, raio, sombra e movimento.
+   Nenhum componente escreve valor literal. Se um valor não está aqui, ele não
+   existe no produto. (§6 e §21 do 03_DESIGN_COHERENCIA)
+   ============================================================================ */
+
+:root {
+  /* ---- tipografia ---------------------------------------------------------
+     Uma família só, servida localmente (sem chamar o Google — ver §5 da
+     auditoria). A variável cobre todos os pesos num arquivo. */
+  --fonte: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui,
+           -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-num: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+
+  --t-display: 2rem;      --lh-display: 1.15;  --ls-display: -0.025em;
+  --t-h1:      1.5rem;    --lh-h1:      1.2;   --ls-h1:      -0.02em;
+  --t-h2:      1.1875rem; --lh-h2:      1.25;  --ls-h2:      -0.015em;
+  --t-h3:      1rem;      --lh-h3:      1.3;   --ls-h3:      -0.01em;
+  --t-corpo:   0.9375rem; --lh-corpo:   1.5;
+  --t-peq:     0.8125rem; --lh-peq:     1.45;
+  --t-legenda: 0.75rem;   --lh-legenda: 1.4;
+  --t-rotulo:  0.6875rem; --lh-rotulo:  1.3;   --ls-rotulo:  0.04em;
+
+  --p-normal: 400;  --p-medio: 500;  --p-semi: 600;  --p-forte: 700;  --p-extra: 800;
+
+  /* ---- espaço (§8 do prompt de design: 4 8 12 16 24 32 48 64) ---- */
+  --e-1: 4px;  --e-2: 8px;  --e-3: 12px; --e-4: 16px;
+  --e-6: 24px; --e-8: 32px; --e-12: 48px; --e-16: 64px;
+
+  /* ---- raio ---- */
+  --r-p: 8px; --r-m: 12px; --r-g: 18px; --r-gg: 26px; --r-total: 999px;
+
+  /* ---- alvo de toque -------------------------------------------------------
+     44px é o mínimo (WCAG 2.5.5 / iOS HIG). A auditoria achou nove controles
+     abaixo disso no protótipo, incluindo o de concluir tarefa, com 21px. */
+  --toque-min: 44px;
+
+  /* ---- movimento ---- */
+  --curva: cubic-bezier(.4, 0, .2, 1);
+  --curva-saida: cubic-bezier(.4, 0, 1, 1);
+  --d-rapida: .14s; --d-media: .22s; --d-lenta: .32s;
+
+  /* ---- camadas ---- */
+  --z-conteudo: 1; --z-fixo: 50; --z-folha: 60; --z-modal: 70; --z-aviso: 80;
+
+  /* ---- largura de leitura confortável (§30 do prompt de design) ---- */
+  --largura-conteudo: 1120px;
+  --largura-texto: 68ch;
+}
+
+/* ============================ TEMA CLARO ============================
+   Fundo off-white, nunca branco absoluto em tudo (§7 do 03, §4 do PDF). */
+:root,
+[data-tema='claro'] {
+  --fundo:            #F5F6F1;
+  --superficie:       #FFFFFF;
+  --superficie-2:     #ECEEE6;
+  --superficie-alta:  #FFFFFF;
+  --cartao:           #FFFFFF;
+  --cartao-hover:     #FAFAF7;
+  --borda:            #E3E4DA;
+  --borda-forte:      #D2D4C6;
+
+  --texto:            #171812;
+  --texto-2:          #5B5E52;
+  /* medido: o #8A8D7E anterior dava 3,05:1 sobre o fundo — reprovava o
+     mínimo de 4,5:1 do WCAG AA para texto pequeno. Este dá 5,06:1. */
+  --texto-3:          #666A5C;
+  --texto-sobre-cor:  #FFFFFF;
+
+  --cor:              #2F6B5C;
+  --cor-forte:        #245446;
+  --cor-suave:        #E3EFE9;
+  --cor-contorno:     #B9D6C9;
+
+  --realce:           #C4622A;
+  --realce-suave:     #FBEADC;
+
+  --urgente:          #C7362A;   --urgente-suave:   #FCE6E3;
+  --importante:       #9A6C0F;   --importante-suave:#FBF0D8;
+  --normal:           #6E7164;   --normal-suave:    #EEEFE9;
+  --info:             #3A67A3;   --info-suave:      #E4ECF7;
+  --sucesso:          #2E7A52;   --sucesso-suave:   #E1F0E7;
+  --alerta:           #9A6C0F;   --alerta-suave:    #FBF0D8;
+  --erro:             #C7362A;   --erro-suave:      #FCE6E3;
+
+  --sombra-p: 0 1px 3px rgba(20, 24, 20, .07);
+  --sombra-m: 0 8px 24px -6px rgba(20, 24, 20, .14);
+  --sombra-g: 0 24px 48px -14px rgba(20, 24, 20, .24);
+  --veu:      rgba(20, 24, 20, .38);
+
+  --esqueleto-1: #E9EAE2;
+  --esqueleto-2: #F3F4EE;
+  color-scheme: light;
+}
+
+/* ============================ TEMA ESCURO ============================
+   Experiência própria, com níveis de superfície — não é o claro invertido
+   (§8 do 03, §5 do PDF). Nada de preto absoluto nem branco estourado. */
+[data-tema='escuro'] {
+  --fundo:            #111310;
+  --superficie:       #171913;
+  --superficie-2:     #1D201A;
+  --superficie-alta:  #22261E;
+  --cartao:           #1C1F19;
+  --cartao-hover:     #20231C;
+  --borda:            #2C2F26;
+  --borda-forte:      #3C4034;
+
+  --texto:            #EAEBE3;
+  --texto-2:          #AFB2A4;
+  /* medido: o #83877A anterior dava 4,48:1 sobre a superfície da lateral —
+     passava raspando e reprovava. Este dá 5,18:1. */
+  --texto-3:          #8E9285;
+  --texto-sobre-cor:  #0B140F;
+
+  --cor:              #5CB89A;
+  --cor-forte:        #74CBAD;
+  --cor-suave:        #1E2E27;
+  --cor-contorno:     #2F5548;
+
+  --realce:           #F2954F;
+  --realce-suave:     #2E2419;
+
+  --urgente:          #FF7A6E;   --urgente-suave:   #2E1B18;
+  --importante:       #F2C15A;   --importante-suave:#2E2717;
+  --normal:           #83877A;   --normal-suave:    #20231C;
+  --info:             #7BA6DC;   --info-suave:      #1B2530;
+  --sucesso:          #5CB89A;   --sucesso-suave:   #16271F;
+  --alerta:           #F2C15A;   --alerta-suave:    #2E2717;
+  --erro:             #FF7A6E;   --erro-suave:      #2E1B18;
+
+  --sombra-p: 0 1px 3px rgba(0, 0, 0, .34);
+  --sombra-m: 0 8px 24px -6px rgba(0, 0, 0, .5);
+  --sombra-g: 0 24px 48px -14px rgba(0, 0, 0, .62);
+  --veu:      rgba(0, 0, 0, .58);
+
+  --esqueleto-1: #22261E;
+  --esqueleto-2: #2A2E25;
+  color-scheme: dark;
+}

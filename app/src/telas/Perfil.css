@@ -1,0 +1,161 @@
+.perfil-topo { display: flex; align-items: flex-start; gap: var(--e-3); }
+
+/* ───────────────────────────────────────────── foto de perfil ──── */
+
+.perfil-foto { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+.perfil-foto-alvo {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--r-total);
+  transition: transform var(--d-rapida) var(--curva);
+}
+.perfil-foto-alvo:active { transform: scale(0.96); }
+.perfil-foto-alvo:disabled { opacity: 0.6; }
+
+.perfil-foto-imagem {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-total);
+  object-fit: cover;
+  /* a borda separa a foto do fundo quando a imagem é clara ou escura demais */
+  border: 2px solid var(--borda);
+}
+
+.perfil-inicial {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--r-total);
+  background: var(--cor-suave);
+  color: var(--cor-forte);
+  font-size: var(--t-h1);
+  font-weight: var(--p-extra);
+}
+
+/* o lápis diz que dá para tocar — sem ele o avatar parece decoração */
+.perfil-foto-lapis {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-total);
+  background: var(--cor);
+  color: var(--texto-sobre-cor);
+  border: 2px solid var(--cartao);
+}
+
+.perfil-foto-tirar { font-size: var(--t-legenda); }
+.perfil-foto-erro { font-size: var(--t-legenda); max-width: 22ch; text-align: center; }
+
+.perfil-identidade { flex: 1; min-width: 0; }
+.perfil-identidade h2 { font-size: var(--t-h2); overflow-wrap: anywhere; }
+.perfil-identidade p { color: var(--texto-2); font-size: var(--t-peq); }
+.perfil-nascimento { color: var(--texto-3) !important; font-size: var(--t-legenda) !important; }
+
+.perfil-aniversario {
+  padding: var(--e-3);
+  border-radius: var(--r-m);
+  background: var(--realce-suave);
+  color: var(--realce);
+  font-weight: var(--p-semi);
+  font-size: var(--t-peq);
+}
+
+.perfil-numeros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-2);
+  border-top: 1px solid var(--borda);
+  padding-top: var(--e-3);
+}
+.perfil-numeros > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--toque-min);
+  justify-content: center;
+  padding: var(--e-2);
+  border-radius: var(--r-m);
+  text-align: center;
+}
+.perfil-numeros button:hover { background: var(--cartao-hover); }
+.perfil-numeros strong { font-size: var(--t-h2); font-weight: var(--p-extra); }
+.perfil-numeros span { font-size: var(--t-legenda); color: var(--texto-3); }
+
+.perfil-tema { flex: 1; justify-content: center; gap: var(--e-2); display: inline-flex; align-items: center; }
+
+.perfil-silencio { display: flex; gap: var(--e-3); }
+.perfil-silencio .campo { flex: 1; }
+
+/* ─────────────────────────────────────────── som do cronômetro ──── */
+
+.perfil-sons { display: flex; flex-direction: column; gap: var(--e-1); }
+
+.perfil-som {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  width: 100%;
+  min-height: var(--toque-min);
+  padding: var(--e-2);
+  margin-inline: calc(var(--e-2) * -1);
+  border-radius: var(--r-m);
+  text-align: left;
+  transition: background-color var(--d-rapida) var(--curva);
+}
+.perfil-som:hover { background: var(--cartao-hover); }
+.perfil-som[aria-pressed='true'] { background: var(--cor-suave); }
+
+.perfil-som-marca {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--r-total);
+  background: var(--superficie-2);
+  color: var(--texto-3);
+}
+.perfil-som[aria-pressed='true'] .perfil-som-marca {
+  background: var(--cor);
+  color: var(--texto-sobre-cor);
+}
+
+.perfil-som-texto { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.perfil-som-texto strong { font-size: var(--t-peq); font-weight: var(--p-semi); }
+.perfil-som-texto small { font-size: var(--t-legenda); color: var(--texto-3); }
+
+/*
+ * A opção ESCOLHIDA tem fundo mais escuro (`--cor-suave`), e sobre ele o
+ * `--texto-3` caía para 4,47:1 — a medição pegou, dois centésimos abaixo do
+ * mínimo. Sobe um degrau de contraste; e a opção escolhida deve mesmo ler
+ * mais forte que as outras.
+ */
+.perfil-som[aria-pressed='true'] .perfil-som-texto small { color: var(--texto-2); }
+
+.perfil-dados-acoes { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.perfil-dados-acoes > .botao { flex: 1; min-width: 180px; }
+
+.perfil-apagar { display: flex; flex-direction: column; gap: var(--e-3); }
+.perfil-apagar p {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-2);
+  font-size: var(--t-peq);
+  color: var(--texto-2);
+}
+
+@media (max-width: 420px) {
+  .perfil-topo { flex-wrap: wrap; }
+  .perfil-topo > .botao { width: 100%; }
+}

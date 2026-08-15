@@ -1,0 +1,220 @@
+/* ─────────────────────────────────────────── faixa da semana ──── */
+
+/*
+ * A faixa da semana rola de lado quando 7 dias de 44px não cabem.
+ *
+ * Em 320px, sete colunas dão 38px cada — abaixo do mínimo de toque, e a
+ * medição pegou. Rolar é melhor que encolher o alvo: o dia escolhido continua
+ * alcançável, e o dedo continua acertando.
+ */
+.agenda-semana {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--toque-min), 1fr);
+  gap: var(--e-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  margin: -2px;
+}
+.agenda-semana::-webkit-scrollbar { display: none; }
+
+.agenda-dia-faixa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  /* 56px porque cabe o dia da semana e o número sem apertar o alvo */
+  min-height: 56px;
+  min-width: var(--toque-min);
+  padding: var(--e-2) 0;
+  border-radius: var(--r-m);
+  border: 1.5px solid transparent;
+  color: var(--texto-2);
+  transition:
+    background-color var(--d-rapida) var(--curva),
+    border-color var(--d-rapida) var(--curva),
+    color var(--d-rapida) var(--curva);
+}
+.agenda-dia-faixa:hover { background: var(--cartao-hover); }
+.agenda-dia-faixa[aria-pressed='true'] {
+  background: var(--cor);
+  border-color: var(--cor);
+  color: var(--texto-sobre-cor);
+}
+
+.agenda-dia-inicial {
+  font-size: var(--t-rotulo);
+  font-weight: var(--p-semi);
+  letter-spacing: var(--ls-rotulo);
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.agenda-dia-numero { font-size: var(--t-h3); font-weight: var(--p-forte); }
+
+.agenda-dia-hoje {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-total);
+  background: currentColor;
+}
+.agenda-dia-ponto {
+  position: absolute;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-total);
+  background: var(--cor);
+}
+
+/* ─────────────────────────────────────────── o dia escolhido ──── */
+
+.agenda-data-completa { color: var(--texto-2); font-size: var(--t-peq); }
+
+.agenda-conflito {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-2);
+  padding: var(--e-3);
+  border-radius: var(--r-m);
+  background: var(--alerta-suave);
+  color: var(--alerta);
+  font-size: var(--t-peq);
+  font-weight: var(--p-medio);
+}
+
+.agenda-linha-do-tempo { display: flex; flex-direction: column; }
+
+.agenda-item {
+  display: grid;
+  grid-template-columns: 46px 3px 1fr;
+  gap: var(--e-3);
+  align-items: stretch;
+}
+.agenda-item-hora {
+  padding-top: var(--e-3);
+  font-size: var(--t-peq);
+  font-weight: var(--p-semi);
+  color: var(--texto-2);
+}
+.agenda-item-traco { border-radius: var(--r-total); background: var(--borda-forte); }
+.agenda-item-traco-evento { background: var(--info); }
+.agenda-item-traco-tarefa { background: var(--cor); }
+
+.agenda-item-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  min-height: var(--toque-min);
+  padding: var(--e-2) var(--e-2) var(--e-2) 0;
+  border-radius: var(--r-p);
+  text-align: left;
+}
+.agenda-item-corpo:not(:disabled):hover { background: var(--cartao-hover); }
+.agenda-item-corpo:disabled { cursor: default; }
+.agenda-item-titulo { font-weight: var(--p-medio); overflow-wrap: anywhere; }
+.agenda-item-meta { font-size: var(--t-legenda); color: var(--texto-3); }
+
+.agenda-item-feito .agenda-item-titulo {
+  color: var(--texto-3);
+  text-decoration: line-through;
+}
+
+.agenda-sem-hora { display: flex; flex-direction: column; gap: var(--e-2); }
+.agenda-solta { padding: var(--e-2) 0; font-size: var(--t-peq); }
+.agenda-solta-feita { color: var(--texto-3); text-decoration: line-through; }
+
+.agenda-livre {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-size: var(--t-legenda);
+  color: var(--texto-3);
+}
+
+/* ───────────────────────────────────────────────── o mês ──── */
+
+.agenda-mes-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+.agenda-mes-topo h2 { font-size: var(--t-h3); }
+
+.agenda-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.agenda-grade-inicial {
+  padding: var(--e-2) 0;
+  text-align: center;
+  font-size: var(--t-rotulo);
+  font-weight: var(--p-semi);
+  letter-spacing: var(--ls-rotulo);
+  color: var(--texto-3);
+}
+
+/*
+ * Cada dia é um BOTÃO de 44px — no protótipo eram `<span>`, e nenhum dia do
+ * mês podia ser clicado (defeito D8).
+ */
+.agenda-grade-dia {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--toque-min);
+  border-radius: var(--r-m);
+  font-size: var(--t-peq);
+  font-weight: var(--p-medio);
+  color: var(--texto);
+  transition:
+    background-color var(--d-rapida) var(--curva),
+    color var(--d-rapida) var(--curva);
+}
+.agenda-grade-dia:hover { background: var(--cartao-hover); }
+.agenda-grade-fora { color: var(--texto-3); }
+.agenda-grade-hoje { font-weight: var(--p-extra); color: var(--cor-forte); }
+.agenda-grade-dia[aria-selected='true'] {
+  background: var(--cor);
+  color: var(--texto-sobre-cor);
+  font-weight: var(--p-forte);
+}
+.agenda-grade-ponto {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-total);
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* ───────────────────────────────────────── a proposta do dia ──── */
+
+.agenda-proposta { display: flex; flex-direction: column; gap: var(--e-2); }
+.agenda-proposta li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: var(--e-3);
+  align-items: baseline;
+  padding: var(--e-2);
+  border-radius: var(--r-m);
+  background: var(--superficie-2);
+}
+.agenda-proposta-hora { font-weight: var(--p-forte); color: var(--cor-forte); }
+.agenda-proposta span span { display: flex; flex-direction: column; }
+.agenda-proposta small { color: var(--texto-3); font-size: var(--t-legenda); }
+
+.agenda-nao-coube { font-size: var(--t-peq); color: var(--texto-2); }
+.agenda-nao-coube ul { display: flex; flex-direction: column; gap: var(--e-1); }
+
+/* em telas maiores o mês e o dia dividem a largura */
+@media (min-width: 1100px) {
+  .agenda-grade-dia { min-height: 52px; }
+}

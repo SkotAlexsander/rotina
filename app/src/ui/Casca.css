@@ -1,0 +1,271 @@
+/* ============================================================================
+   CASCA — a moldura do aplicativo.
+   Celular e computador não são a mesma tela encolhida: são duas composições,
+   como pede o §2 do prompt 02 e o §29 do PDF de design.
+   ============================================================================ */
+
+.casca {
+  display: grid;
+  min-height: 100dvh;
+  /* celular: só conteúdo; a navegação é a barra de baixo, que é fixa */
+  grid-template-columns: 1fr;
+}
+
+/* ─────────────────────────────────────────────────── barra lateral ──── */
+
+.lateral {
+  display: none; /* aparece só a partir de 900px */
+  flex-direction: column;
+  gap: var(--e-4);
+  padding: var(--e-6) var(--e-3) var(--e-4);
+  background: var(--superficie-2);
+  border-right: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: 0 var(--e-2);
+}
+.marca-simbolo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-m);
+  background: var(--cor);
+  color: var(--texto-sobre-cor);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.marca-nome {
+  font-weight: var(--p-extra);
+  font-size: var(--t-peq);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.marca-nome span {
+  display: block;
+  font-weight: var(--p-medio);
+  font-size: var(--t-rotulo);
+  letter-spacing: var(--ls-rotulo);
+  color: var(--texto-3);
+  text-transform: uppercase;
+}
+
+.lateral-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.lateral-item {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  width: 100%;
+  min-height: var(--toque-min);
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--r-m);
+  color: var(--texto-2);
+  font-size: var(--t-peq);
+  font-weight: var(--p-medio);
+  text-align: left;
+  transition: background-color var(--d-rapida) var(--curva), color var(--d-rapida) var(--curva);
+}
+.lateral-item:hover { background: var(--cartao-hover); color: var(--texto); }
+.lateral-item[aria-current='page'] {
+  background: var(--cor-suave);
+  color: var(--cor-forte);
+  font-weight: var(--p-semi);
+}
+
+.lateral-conta { border-top: 1px solid var(--borda); padding-top: var(--e-3); }
+
+/* ────────────────────────────────────────────────────── área central ──── */
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* deixa o conteúdo encolher em vez de esticar a grade */
+  min-height: 100dvh;
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-fixo);
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-3) var(--e-4);
+  /* o recorte da câmera no topo do celular */
+  padding-top: max(var(--e-3), env(safe-area-inset-top));
+  background: color-mix(in srgb, var(--fundo) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borda);
+}
+.topo h1 {
+  font-size: var(--t-h2);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.botao-topo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--toque-min);
+  height: var(--toque-min);
+  border-radius: var(--r-m);
+  color: var(--texto-2);
+  transition: background-color var(--d-rapida) var(--curva), color var(--d-rapida) var(--curva);
+}
+.botao-topo:hover { background: var(--cartao-hover); color: var(--texto); }
+
+.marcador-aviso {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-total);
+  background: var(--urgente);
+  border: 2px solid var(--fundo);
+}
+
+.conteudo {
+  flex: 1;
+  padding: var(--e-4);
+  /* espaço para a barra de baixo não cobrir o fim da lista */
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+
+.conteudo-limitado {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+
+/* ──────────────────────────────────────────── barra de navegação ──── */
+
+.barra-baixo {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-fixo);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  gap: var(--e-1);
+  padding: var(--e-1) var(--e-2);
+  /* a barra de gestos do iPhone e do Android moram aqui embaixo */
+  padding-bottom: max(var(--e-1), env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--superficie) 92%, transparent);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--borda);
+}
+
+.barra-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: var(--toque-min);
+  padding: var(--e-1) 0;
+  border-radius: var(--r-m);
+  color: var(--texto-3);
+  font-size: var(--t-rotulo);
+  font-weight: var(--p-medio);
+  transition: color var(--d-rapida) var(--curva);
+}
+.barra-item[aria-current='page'] { color: var(--cor); font-weight: var(--p-semi); }
+.barra-item span { line-height: 1; }
+
+/* a foto ocupa o lugar do ícone de Perfil, no mesmo tamanho ótico */
+.barra-foto {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-total);
+  object-fit: cover;
+  border: 1.5px solid var(--borda-forte);
+}
+.barra-item[aria-current='page'] .barra-foto { border-color: var(--cor); }
+
+.barra-adicionar {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-g);
+  background: var(--cor);
+  color: var(--texto-sobre-cor);
+  box-shadow: var(--sombra-m);
+  transition: transform var(--d-rapida) var(--curva), background-color var(--d-rapida) var(--curva);
+}
+.barra-adicionar:hover { background: var(--cor-forte); }
+.barra-adicionar:active { transform: scale(0.94); }
+
+/* botão flutuante do computador, onde não há barra de baixo */
+.adicionar-flutuante {
+  display: none;
+  position: fixed;
+  right: var(--e-6);
+  bottom: var(--e-6);
+  z-index: var(--z-fixo);
+  align-items: center;
+  gap: var(--e-2);
+  height: 52px;
+  padding: 0 var(--e-6) 0 var(--e-4);
+  border-radius: var(--r-total);
+  background: var(--cor);
+  color: var(--texto-sobre-cor);
+  font-weight: var(--p-semi);
+  font-size: var(--t-peq);
+  box-shadow: var(--sombra-m);
+  transition: transform var(--d-rapida) var(--curva), background-color var(--d-rapida) var(--curva);
+}
+.adicionar-flutuante:hover { background: var(--cor-forte); }
+.adicionar-flutuante:active { transform: scale(0.97); }
+
+/* ──────────────────────────────────────────────── a partir do tablet ──── */
+
+@media (min-width: 900px) {
+  .casca { grid-template-columns: 248px 1fr; }
+  .lateral { display: flex; }
+  .barra-baixo { display: none; }
+  .adicionar-flutuante { display: flex; }
+  .conteudo {
+    padding: var(--e-6);
+    padding-bottom: calc(var(--e-16) + var(--e-6));
+  }
+  .topo { padding-inline: var(--e-6); }
+}
+
+/* telas largas: o conteúdo não se espalha, ganha respiro */
+@media (min-width: 1400px) {
+  .conteudo { padding-inline: var(--e-8); }
+}
+
+/* deitado em celular: o topo fica menor para sobrar altura de leitura */
+@media (max-height: 480px) and (orientation: landscape) {
+  .topo { padding-block: var(--e-2); }
+  .conteudo { gap: var(--e-3); }
+}

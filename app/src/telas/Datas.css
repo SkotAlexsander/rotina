@@ -1,0 +1,29 @@
+.data-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-2) 0;
+}
+
+/* a contagem regressiva é o que a pessoa vem ver — fica primeiro e maior */
+.data-contagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  min-height: var(--toque-min);
+  flex-shrink: 0;
+  border-radius: var(--r-m);
+  background: var(--superficie-2);
+  color: var(--texto-2);
+}
+.data-contagem strong { font-size: var(--t-h3); font-weight: var(--p-extra); line-height: 1.1; }
+.data-contagem small { font-size: var(--t-rotulo); color: var(--texto-3); }
+
+.data-hoje { background: var(--realce-suave); color: var(--realce); }
+.data-hoje strong { font-size: var(--t-peq); text-transform: uppercase; letter-spacing: var(--ls-rotulo); }
+
+.data-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.data-texto strong { font-weight: var(--p-medio); overflow-wrap: anywhere; }
+.data-texto small { font-size: var(--t-legenda); color: var(--texto-3); }

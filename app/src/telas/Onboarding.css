@@ -1,0 +1,65 @@
+.onb {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--e-6) var(--e-4);
+  padding-top: max(var(--e-6), env(safe-area-inset-top));
+  padding-bottom: max(var(--e-6), env(safe-area-inset-bottom));
+  background: var(--fundo);
+}
+
+.onb-caixa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e-4);
+  width: min(440px, 100%);
+  text-align: center;
+}
+
+.onb-simbolo {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--r-gg);
+  background: var(--cor-suave);
+  color: var(--cor-forte);
+}
+
+.onb-caixa h1 {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: var(--p-extra);
+}
+.onb-caixa > p { color: var(--texto-2); max-width: 36ch; }
+
+.onb-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  width: 100%;
+  text-align: left;
+  margin-top: var(--e-2);
+}
+
+.onb-pontos { display: flex; gap: var(--e-2); margin-top: var(--e-2); }
+.onb-ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-total);
+  background: var(--borda-forte);
+  transition: background-color var(--d-media) var(--curva), width var(--d-media) var(--curva);
+}
+.onb-ponto-atual { width: 22px; background: var(--cor); }
+
+.onb-acoes { display: flex; gap: var(--e-3); width: 100%; }
+.onb-acoes > * { flex: 1; }
+
+.onb-pular { color: var(--texto-3); }
+.onb-pular:hover { color: var(--texto-2); background: transparent; }
+
+@media (max-width: 400px) {
+  .onb-caixa h1 { font-size: var(--t-h1); }
+}

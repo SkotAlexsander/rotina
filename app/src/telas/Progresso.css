@@ -1,0 +1,110 @@
+.progresso-observacoes { display: flex; flex-direction: column; gap: var(--e-2); }
+.progresso-obs {
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--r-m);
+  border-left: 3px solid var(--borda-forte);
+  font-size: var(--t-peq);
+  background: var(--superficie-2);
+}
+.progresso-obs-bom { border-left-color: var(--sucesso); }
+.progresso-obs-atencao { border-left-color: var(--alerta); }
+
+/* ─────────────────────────────────────────────── gráfico ──── */
+
+.progresso-grafico {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--e-2);
+  align-items: end;
+}
+.progresso-coluna { display: flex; flex-direction: column; align-items: center; gap: var(--e-1); }
+
+.progresso-barra-caixa {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 96px;
+  border-radius: var(--r-p);
+  background: var(--superficie-2);
+  overflow: hidden;
+}
+/*
+ * Dia com zero tarefa não desenha barra nenhuma.
+ *
+ * A primeira versão tinha `min-height: 3px`, e o dia vazio virava um toco
+ * verde — o gráfico mostrava atividade onde não houve. Num painel que promete
+ * "não transformar produtividade em pressão", o número precisa ser o que é.
+ */
+.progresso-barra {
+  width: 100%;
+  border-radius: var(--r-p);
+  background: var(--cor-contorno);
+  transition: height var(--d-lenta) var(--curva);
+}
+.progresso-barra-com-tarefa { min-height: 4px; }
+.progresso-barra-hoje { background: var(--cor); }
+
+.progresso-dia {
+  font-size: var(--t-rotulo);
+  font-weight: var(--p-semi);
+  color: var(--texto-3);
+}
+.progresso-numero { font-size: var(--t-legenda); font-weight: var(--p-forte); min-height: 1em; }
+
+/* ─────────────────────────────────────────────── números ──── */
+
+.progresso-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--e-3);
+}
+.progresso-numero-caixa {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--e-3);
+  border-radius: var(--r-m);
+  background: var(--superficie-2);
+}
+.progresso-numero-caixa dt {
+  font-size: var(--t-rotulo);
+  font-weight: var(--p-semi);
+  letter-spacing: var(--ls-rotulo);
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+.progresso-numero-caixa dd { font-size: var(--t-h2); font-weight: var(--p-extra); }
+.progresso-numero-caixa small { font-size: var(--t-legenda); color: var(--texto-3); }
+
+/* ────────────────────────────────────── listas laterais ──── */
+
+.progresso-prioridades { display: flex; flex-direction: column; gap: var(--e-2); }
+.progresso-prioridades li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  font-size: var(--t-peq);
+}
+.progresso-prioridades .num { font-weight: var(--p-forte); }
+
+.progresso-categorias { display: flex; flex-direction: column; gap: var(--e-2); }
+.progresso-categorias li {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 2fr auto;
+  gap: var(--e-3);
+  align-items: center;
+  font-size: var(--t-peq);
+}
+.progresso-categoria-barra {
+  height: 8px;
+  border-radius: var(--r-total);
+  background: var(--superficie-2);
+  overflow: hidden;
+}
+.progresso-categoria-barra > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-total);
+  background: var(--cor);
+}

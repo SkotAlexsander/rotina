@@ -1,0 +1,17 @@
+{
+  "appId": "br.com.centralpessoal.app",
+  "appName": "Central Pessoal",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icone",
+      "iconColor": "#3E6B52"
+    }
+  }
+}

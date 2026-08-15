@@ -1,0 +1,52 @@
+.inbox-captura { display: flex; gap: var(--e-2); }
+.inbox-captura input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--toque-min);
+  padding: var(--e-3);
+  /* 16px: abaixo disso o iOS dá zoom sozinho ao focar */
+  font-size: 16px;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--r-m);
+}
+.inbox-captura input:focus-visible {
+  outline: none;
+  border-color: var(--cor);
+  box-shadow: 0 0 0 3px var(--cor-suave);
+}
+.inbox-captura input::placeholder { color: var(--texto-3); }
+
+.inbox-item { display: flex; align-items: center; gap: var(--e-1); }
+
+.inbox-item-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: var(--toque-min);
+  justify-content: center;
+  padding: var(--e-2);
+  margin-left: calc(var(--e-2) * -1);
+  border-radius: var(--r-p);
+  text-align: left;
+  transition: background-color var(--d-rapida) var(--curva);
+}
+.inbox-item-texto:hover { background: var(--cartao-hover); }
+.inbox-item-texto span { overflow-wrap: anywhere; }
+.inbox-item-texto small { color: var(--texto-3); font-size: var(--t-legenda); }
+
+.inbox-organizando {
+  padding: var(--e-3);
+  border-radius: var(--r-m);
+  background: var(--superficie-2);
+  font-weight: var(--p-medio);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 420px) {
+  .inbox-captura { flex-direction: column; }
+  .inbox-captura .botao { width: 100%; }
+}

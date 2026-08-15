@@ -1,0 +1,63 @@
+.busca-campo {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding-left: var(--e-3);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--r-m);
+  background: var(--superficie);
+  color: var(--texto-3);
+  transition: border-color var(--d-rapida) var(--curva), box-shadow var(--d-rapida) var(--curva);
+}
+.busca-campo:focus-within {
+  border-color: var(--cor);
+  box-shadow: 0 0 0 3px var(--cor-suave);
+  color: var(--cor);
+}
+
+.busca-campo input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--toque-min);
+  padding: var(--e-2) 0;
+  border: none;
+  background: transparent;
+  color: var(--texto);
+  /* 16px: abaixo disso o iOS dá zoom sozinho ao focar */
+  font-size: 16px;
+}
+.busca-campo input:focus { outline: none; }
+.busca-campo input::placeholder { color: var(--texto-3); }
+/* o X nativo do type=search duplicaria o botão de limpar */
+.busca-campo input::-webkit-search-cancel-button { display: none; }
+
+.busca-tipos {
+  display: flex;
+  gap: var(--e-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  margin: -2px;
+}
+.busca-tipos::-webkit-scrollbar { display: none; }
+
+.busca-achado {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  width: 100%;
+  min-height: var(--toque-min);
+  padding: var(--e-2);
+  margin-inline: calc(var(--e-2) * -1);
+  border-radius: var(--r-m);
+  text-align: left;
+  transition: background-color var(--d-rapida) var(--curva);
+}
+.busca-achado:hover { background: var(--cartao-hover); }
+
+.busca-achado-simbolo { color: var(--texto-3); flex-shrink: 0; }
+.busca-achado-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.busca-achado-texto > span { overflow-wrap: anywhere; }
+.busca-achado-texto small { font-size: var(--t-legenda); color: var(--texto-3); }
+.busca-achado-feito { color: var(--texto-3); text-decoration: line-through; }
+.busca-achado-seta { color: var(--texto-3); flex-shrink: 0; }

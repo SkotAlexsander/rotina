@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Central Pessoal Inteligente">
+  <rect width="512" height="512" rx="114" fill="#2F6B5C"/>
+  <!-- anel de progresso: o dia em andamento -->
+  <circle cx="256" cy="256" r="132" fill="none" stroke="#8FCFB6" stroke-opacity=".38" stroke-width="30"/>
+  <path d="M256 124a132 132 0 0 1 122.9 83.2" fill="none" stroke="#F5F6F1" stroke-width="30" stroke-linecap="round"/>
+  <!-- a marca de concluído, dentro do anel -->
+  <path d="M196 260l42 42 82-92" fill="none" stroke="#F5F6F1" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

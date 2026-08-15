@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Central Pessoal Inteligente — agenda, tarefas, projetos e lembretes num só lugar.">
+<meta name="theme-color" content="#F5F6F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111310" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Central">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icones/icone.svg" type="image/svg+xml">
+<title>Central Pessoal Inteligente</title>
+<script>
+  // Aplica o tema ANTES da primeira pintura. Sem isto, quem usa o tema escuro
+  // leva um lampejo branco em toda abertura do app.
+  (function () {
+    try {
+      var escolha = localStorage.getItem('cpi.tema') || 'sistema';
+      var escuro = escolha === 'escuro' ||
+        (escolha === 'sistema' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-tema', escuro ? 'escuro' : 'claro');
+    } catch (e) {
+      document.documentElement.setAttribute('data-tema', 'claro');
+    }
+  })();
+</script>
+</head>
+<body>
+<div id="raiz"></div>
+<noscript>
+  <p style="font-family:system-ui;padding:24px;max-width:40em">
+    A Central Pessoal precisa de JavaScript para funcionar. Ative-o nas configurações do
+    navegador e recarregue a página.
+  </p>
+</noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

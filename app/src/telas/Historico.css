@@ -1,0 +1,48 @@
+.historico-data {
+  font-size: var(--t-legenda);
+  color: var(--texto-3);
+  margin-top: calc(var(--e-2) * -1);
+}
+
+.historico-lista { display: flex; flex-direction: column; }
+.historico-lista > li + li { border-top: 1px solid var(--borda); }
+
+.historico-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-2) 0;
+  font-size: var(--t-peq);
+}
+
+.historico-marca {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: var(--r-total);
+  background: var(--superficie-2);
+  color: var(--texto-3);
+}
+
+/* cada tipo de ação com a cor do que ela significa */
+.historico-concluiu { background: var(--sucesso-suave); color: var(--sucesso); }
+.historico-criou { background: var(--info-suave); color: var(--info); }
+.historico-sessao_foco { background: var(--cor-suave); color: var(--cor-forte); }
+.historico-desbloqueou_conquista { background: var(--realce-suave); color: var(--realce); }
+.historico-excluiu { background: var(--erro-suave); color: var(--erro); }
+
+.historico-texto {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--texto-2);
+}
+.historico-texto strong { color: var(--texto); font-weight: var(--p-semi); }
+
+.historico-hora {
+  font-size: var(--t-legenda);
+  color: var(--texto-3);
+  flex-shrink: 0;
+}

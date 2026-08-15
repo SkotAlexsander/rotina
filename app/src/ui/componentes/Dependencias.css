@@ -1,0 +1,31 @@
+.dep-travada {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-2);
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--r-m);
+  background: var(--info-suave);
+  color: var(--info);
+  font-size: var(--t-legenda);
+  font-weight: var(--p-medio);
+}
+
+.dep-lista { display: flex; flex-direction: column; gap: var(--e-1); }
+.dep-lista li {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--toque-min);
+  font-size: var(--t-peq);
+  color: var(--texto-2);
+}
+.dep-lista li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dep-lista li svg { flex-shrink: 0; color: var(--texto-3); }
+
+/* a que já foi feita deixa de pesar visualmente — ela não trava mais nada */
+.dep-feita { color: var(--texto-3); }
+.dep-feita > span { text-decoration: line-through; }
+.dep-feita svg { color: var(--sucesso); }
+
+.dep-escolher { display: flex; flex-direction: column; gap: var(--e-2); }
+.dep-opcao { text-align: left; justify-content: flex-start; }

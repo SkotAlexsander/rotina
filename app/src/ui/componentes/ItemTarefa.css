@@ -1,0 +1,95 @@
+.item-tarefa {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-1);
+}
+
+/*
+ * O ALVO tem 44px; o círculo desenhado tem 22. O padding é o que separa o que
+ * se vê do que se toca — e é o que faltava no protótipo, onde o alvo inteiro
+ * tinha 21px.
+ */
+.item-tarefa-marcar {
+  display: grid;
+  place-items: center;
+  width: var(--toque-min);
+  height: var(--toque-min);
+  flex-shrink: 0;
+  border-radius: var(--r-m);
+  color: var(--texto-sobre-cor);
+  transition: background-color var(--d-rapida) var(--curva);
+}
+.item-tarefa-marcar:hover { background: var(--cartao-hover); }
+
+.item-tarefa-circulo {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-total);
+  border: 2px solid var(--borda-forte);
+  background: transparent;
+  transition:
+    background-color var(--d-rapida) var(--curva),
+    border-color var(--d-rapida) var(--curva),
+    transform var(--d-rapida) var(--curva);
+}
+.item-tarefa-marcar:hover .item-tarefa-circulo { border-color: var(--cor); }
+.item-tarefa-marcar:active .item-tarefa-circulo { transform: scale(0.88); }
+.item-tarefa-marcar[aria-pressed='true'] .item-tarefa-circulo {
+  background: var(--cor);
+  border-color: var(--cor);
+}
+
+.item-tarefa-corpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  /* o alvo do corpo também respeita o mínimo, com o texto centrado nele */
+  min-height: var(--toque-min);
+  justify-content: center;
+  padding: var(--e-2) var(--e-2) var(--e-2) 0;
+  border-radius: var(--r-p);
+  text-align: left;
+}
+.item-tarefa-corpo:disabled { cursor: default; }
+.item-tarefa-corpo:not(:disabled):hover { background: var(--cartao-hover); }
+
+.item-tarefa-titulo {
+  font-size: var(--t-corpo);
+  font-weight: var(--p-medio);
+  color: var(--texto);
+  /* título longo quebra em até duas linhas em vez de estourar a largura */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.item-tarefa-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-1) var(--e-3);
+  font-size: var(--t-legenda);
+  color: var(--texto-3);
+}
+.item-tarefa-prioridade {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: var(--p-semi);
+  color: var(--texto-2);
+}
+.item-tarefa-atrasada { color: var(--urgente); font-weight: var(--p-semi); }
+
+/* concluída: some do primeiro plano sem sumir da lista */
+.item-tarefa-feita .item-tarefa-titulo {
+  color: var(--texto-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}

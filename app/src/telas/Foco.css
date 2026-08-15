@@ -1,0 +1,67 @@
+.foco-rodando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e-4);
+  text-align: center;
+  padding: var(--e-4) 0;
+}
+
+.foco-tarefa {
+  font-size: var(--t-h3);
+  font-weight: var(--p-semi);
+  max-width: 30ch;
+  overflow-wrap: anywhere;
+}
+.foco-tarefa-livre { color: var(--texto-3); font-weight: var(--p-medio); }
+
+.foco-anel { position: relative; width: min(240px, 70vw); aspect-ratio: 1; }
+.foco-anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.foco-anel-trilho {
+  fill: none;
+  stroke: var(--superficie-2);
+  stroke-width: 12;
+}
+.foco-anel-marca {
+  fill: none;
+  stroke: var(--cor);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.9s linear, stroke var(--d-media) var(--curva);
+}
+.foco-anel-cheio { stroke: var(--sucesso); }
+
+.foco-anel-centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.foco-tempo {
+  font-size: 2.6rem;
+  font-weight: var(--p-extra);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.foco-tempo-rotulo { font-size: var(--t-legenda); color: var(--texto-3); }
+
+.foco-acabou {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  color: var(--sucesso);
+  font-weight: var(--p-semi);
+  font-size: var(--t-peq);
+}
+
+.foco-acoes { display: flex; flex-direction: column; gap: var(--e-2); width: min(320px, 100%); }
+
+.foco-tarefas { display: flex; flex-direction: column; gap: var(--e-2); }
+.foco-opcao { text-align: left; justify-content: flex-start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .foco-anel-marca { transition: none; }
+}

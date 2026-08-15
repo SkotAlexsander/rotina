@@ -1,0 +1,54 @@
+# dependências e build
+node_modules/
+app/node_modules/
+app/dist/
+app/dist-ssr/
+*.local
+
+# segredos — nunca versionar (§11 do 01_SEGURANCA_CODIGO_CLAUDE)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+
+# saída de verificação
+app/qa/saida/
+app/qa/saida-aparelho/
+app/coverage/
+playwright-report/
+test-results/
+
+# o projeto Android é GERADO, não versionado.
+# O que vale está em qa/montar-android.mjs e qa/gerar-icones-android.mjs — as
+# decisões que o geram. Versionar a pasta convidaria a editá-la à mão, e o
+# próximo `npx cap add android` apagaria a edição em silêncio.
+app/android/
+*.apk
+*.aab
+
+# material de briefing e referência do autor — não faz parte do produto
+Central Pessoal Inteligente.pdf
+PROMPT*.pdf
+0*_*.md
+*.png
+!docs/imagens/*.png
+central-pessoal-inteligente.html
+
+# temporários
+tmp/
+*.tmp
+*.log
+npm-debug.log*
+
+# sistema operacional / editor
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

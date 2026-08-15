@@ -1,0 +1,64 @@
+.tags-escolhidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px var(--e-2);
+  border-radius: var(--r-total);
+  background: var(--cor-suave);
+  color: var(--cor-forte);
+  font-size: var(--t-legenda);
+  font-weight: var(--p-medio);
+}
+
+/* o X da tag tem alvo de 28px — pequeno, mas é um alvo secundário
+   dentro de um elemento que já é pequeno por natureza */
+.tag button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: -4px -4px -4px 0;
+  border-radius: var(--r-total);
+  color: inherit;
+  opacity: 0.7;
+}
+.tag button:hover { opacity: 1; background: var(--cor-contorno); }
+
+.tags-entrada { display: flex; gap: var(--e-2); }
+.tags-entrada input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--toque-min);
+  padding: var(--e-3);
+  /* 16px: abaixo disso o iOS dá zoom sozinho ao focar */
+  font-size: 16px;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--r-m);
+}
+.tags-entrada input:focus-visible {
+  outline: none;
+  border-color: var(--cor);
+  box-shadow: 0 0 0 3px var(--cor-suave);
+}
+
+.tags-sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+.tag-sugestao {
+  min-height: var(--toque-min);
+  background: var(--superficie-2);
+  color: var(--texto-2);
+  transition: background-color var(--d-rapida) var(--curva), color var(--d-rapida) var(--curva);
+}
+.tag-sugestao:hover { background: var(--cor-suave); color: var(--cor-forte); }

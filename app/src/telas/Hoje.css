@@ -1,0 +1,79 @@
+.hoje-abertura { display: flex; flex-direction: column; gap: 2px; }
+.hoje-data {
+  font-size: var(--t-rotulo);
+  font-weight: var(--p-semi);
+  letter-spacing: var(--ls-rotulo);
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+.hoje-saudacao {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: var(--p-extra);
+}
+.hoje-mensagem { color: var(--texto-2); }
+
+.hoje-progresso { display: flex; flex-direction: column; gap: var(--e-3); }
+.hoje-progresso-numero {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+.hoje-progresso-numero strong {
+  font-size: var(--t-h1);
+  font-weight: var(--p-extra);
+  letter-spacing: var(--ls-h1);
+}
+.hoje-progresso-numero span { color: var(--texto-2); font-size: var(--t-peq); }
+
+/* alerta: o que exige decisão antes do resto (§38 do 04) */
+.hoje-alerta {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+}
+.hoje-alerta > div { flex: 1; min-width: 0; }
+.hoje-alerta-marca { color: var(--urgente); flex-shrink: 0; }
+.hoje-alerta-info { color: var(--info); }
+.hoje-alerta-titulo { font-weight: var(--p-semi); }
+.hoje-alerta-sub { font-size: var(--t-peq); color: var(--texto-2); }
+
+.hoje-proximo { display: flex; align-items: baseline; gap: var(--e-4); }
+.hoje-proximo-hora {
+  font-size: var(--t-h2);
+  font-weight: var(--p-forte);
+  color: var(--cor);
+  flex-shrink: 0;
+}
+.hoje-proximo-titulo { font-weight: var(--p-medio); overflow-wrap: anywhere; }
+
+.hoje-tudo-feito {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-4) 0;
+  color: var(--sucesso);
+  font-weight: var(--p-medio);
+  font-size: var(--t-peq);
+}
+
+.hoje-concluidas { border-top: 1px solid var(--borda); padding-top: var(--e-2); }
+.hoje-concluidas summary {
+  min-height: var(--toque-min);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--texto-2);
+  font-size: var(--t-peq);
+  font-weight: var(--p-medio);
+  border-radius: var(--r-p);
+  padding-inline: var(--e-1);
+}
+.hoje-concluidas summary:hover { color: var(--texto); }
+
+/* no celular a abertura ocupa menos altura, para a lista aparecer sem rolar */
+@media (max-width: 480px) {
+  .hoje-saudacao { font-size: var(--t-h1); }
+}

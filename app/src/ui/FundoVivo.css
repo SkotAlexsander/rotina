@@ -1,0 +1,102 @@
+/* ============================================================================
+   FUNDO VIVO — só no tema escuro.
+   ============================================================================
+
+   Três manchas de luz muito difusas, girando devagar. A ideia é a de uma
+   aurora vista de longe: a tela respira em vez de ficar parada, sem que
+   nenhum movimento chame atenção para si.
+
+   As três regras que sustentam isso:
+
+   1. **Lento a ponto de não se ver mexer.** Os ciclos são de 26 a 40 segundos.
+      Olhando de propósito, quase não se nota; ao voltar depois de um minuto, a
+      tela está diferente. Animação que se percebe em tela de trabalho vira
+      distração — e o §49 do PDF de design proíbe "elementos que ficam se
+      movimentando sem necessidade".
+
+   2. **Não custa bateria.** Só `transform` e `opacity`, que a placa de vídeo
+      resolve sozinha, sem recalcular layout a cada quadro.
+
+   3. **Fica atrás de tudo e não recebe toque.** `z-index: -1` e
+      `pointer-events: none`.
+
+   E some inteiro em três casos: no tema claro (onde luz difusa vira sujeira),
+   com `prefers-reduced-motion`, e quando a pessoa desliga nas Configurações.
+*/
+
+.fundo-vivo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* o fundo sólido do tema fica por baixo; as manchas só somam luz */
+  background: var(--fundo);
+}
+
+.fundo-vivo-mancha {
+  position: absolute;
+  border-radius: 50%;
+  /* o borrão é o que transforma círculo em atmosfera */
+  filter: blur(90px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.fundo-vivo-a {
+  width: 52vmax;
+  height: 52vmax;
+  top: -18vmax;
+  left: -14vmax;
+  background: radial-gradient(circle, var(--cor) 0%, transparent 68%);
+  animation: fundo-deriva-a 34s ease-in-out infinite alternate;
+}
+
+.fundo-vivo-b {
+  width: 44vmax;
+  height: 44vmax;
+  bottom: -16vmax;
+  right: -12vmax;
+  background: radial-gradient(circle, var(--info) 0%, transparent 68%);
+  opacity: 0.38;
+  animation: fundo-deriva-b 40s ease-in-out infinite alternate;
+}
+
+.fundo-vivo-c {
+  width: 34vmax;
+  height: 34vmax;
+  top: 34%;
+  left: 46%;
+  background: radial-gradient(circle, var(--realce) 0%, transparent 70%);
+  opacity: 0.16;
+  animation: fundo-deriva-c 26s ease-in-out infinite alternate;
+}
+
+@keyframes fundo-deriva-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(8vmax, 6vmax, 0) scale(1.14); }
+}
+@keyframes fundo-deriva-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-9vmax, -5vmax, 0) scale(1); }
+}
+@keyframes fundo-deriva-c {
+  from { transform: translate3d(-4vmax, 3vmax, 0) scale(0.92); }
+  to { transform: translate3d(5vmax, -4vmax, 0) scale(1.1); }
+}
+
+/*
+ * Sem movimento, mas não sem fundo.
+ *
+ * Quem pede menos animação continua vendo a atmosfera — ela só para de se
+ * mover. Apagar tudo seria trocar uma tela por outra, e a pessoa perderia o
+ * visual sem ter pedido isso.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .fundo-vivo-mancha { animation: none; }
+}
+
+/* no computador as manchas ficam maiores e mais suaves — mais área para espalhar */
+@media (min-width: 900px) {
+  .fundo-vivo-mancha { filter: blur(120px); }
+}
