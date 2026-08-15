@@ -1,4 +1,4 @@
-# Central Pessoal Inteligente
+# Rotina
 
 **Agenda, tarefas, projetos e lembretes num aplicativo só — que funciona sem internet,
 sem conta, sem servidor, e cujos dados nunca saem do aparelho.**

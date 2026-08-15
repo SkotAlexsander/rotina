@@ -1,6 +1,6 @@
 # Arquitetura
 
-> Central Pessoal Inteligente · 14/08/2026
+> Rotina · 14/08/2026
 > Decisões formais: [ADR-001 stack](decisoes/ADR-001-stack.md) ·
 > [ADR-002 dados locais](decisoes/ADR-002-dados-locais-sem-servidor.md) ·
 > [ADR-003 notificações](decisoes/ADR-003-notificacoes.md) ·

@@ -12,7 +12,7 @@ import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 
-// fileURLToPath, e não `.pathname`: o caminho tem espaço ("central-pessoal"), e
+// fileURLToPath, e não `.pathname`: quando o caminho do projeto tem espaço, e
 // `.pathname` devolve %20, que o esbuild não resolve.
 const raizDoApp = fileURLToPath(new URL('..', import.meta.url));
 

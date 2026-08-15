@@ -1,6 +1,6 @@
 /* eslint-env serviceworker */
 /**
- * Service worker da Central Pessoal.
+ * Service worker da Rotina.
  *
  * Faz duas coisas, e só essas duas:
  *
@@ -132,7 +132,7 @@ self.addEventListener('message', (evento) => {
   if (!dados || dados.tipo !== 'mostrar-aviso') return;
 
   evento.waitUntil(
-    self.registration.showNotification(dados.titulo ?? 'Central Pessoal', {
+    self.registration.showNotification(dados.titulo ?? 'Rotina', {
       body: dados.mensagem ?? '',
       icon: './icones/icone-192.png',
       badge: './icones/icone-192.png',

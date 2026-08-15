@@ -269,7 +269,7 @@ function AlcanceDosLembretes() {
 
       {agendador?.permissao === 'negada' && (
         <p className="campo-dica">
-          Para religar: configurações do celular → Aplicativos → Central Pessoal → Notificações.
+          Para religar: configurações do celular → Aplicativos → Rotina → Notificações.
         </p>
       )}
 

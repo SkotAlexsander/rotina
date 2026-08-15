@@ -15,7 +15,7 @@ import type { Colecoes, NomeColecao, Repositorio } from './repositorio';
 import { ErroDeArmazenamento, NOMES_COLECOES } from './repositorio';
 import { VERSAO_ESQUEMA } from './migracoes';
 
-export const NOME_DO_BANCO = 'central-pessoal';
+export const NOME_DO_BANCO = 'rotina';
 const LOJA_META = 'meta';
 const CHAVE_PERFIL = 'perfil';
 

@@ -1,6 +1,6 @@
 # Plano de execução
 
-> Central Pessoal Inteligente · aberto em 14/08/2026
+> Rotina · aberto em 14/08/2026
 > O estado corrente de cada fase fica em [`../ESTADO.md`](../ESTADO.md), que é o
 > documento que uma sessão futura deve ler primeiro.
 

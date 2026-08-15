@@ -179,8 +179,8 @@ describe('exportar', () => {
   });
 
   it('o nome do arquivo ordena por data', () => {
-    expect(nomeDoArquivo(em('2026-08-14', '10:00'))).toBe('central-pessoal-2026-08-14.json');
-    expect(nomeDoArquivo(em('2026-01-05', '10:00'))).toBe('central-pessoal-2026-01-05.json');
+    expect(nomeDoArquivo(em('2026-08-14', '10:00'))).toBe('rotina-2026-08-14.json');
+    expect(nomeDoArquivo(em('2026-01-05', '10:00'))).toBe('rotina-2026-01-05.json');
   });
 });
 
@@ -203,7 +203,7 @@ describe('importar — o arquivo é entrada não confiável', () => {
   it('recusa texto que não é JSON', () => {
     const r = lerEnvelope('isto não é json {{{');
     expect(r.ok).toBe(false);
-    expect(!r.ok && r.erro).toBe('Este arquivo não é um backup da Central Pessoal.');
+    expect(!r.ok && r.erro).toBe('Este arquivo não é um backup da Rotina.');
   });
 
   it('recusa JSON de outro aplicativo', () => {

@@ -1,6 +1,6 @@
 # Auditoria do que existe hoje
 
-> Central Pessoal Inteligente · **14/08/2026** · antes de escrever uma linha de código novo.
+> Rotina · **14/08/2026** · antes de escrever uma linha de código novo.
 > Método: leitura completa do material + **medição e prova em Chromium real**. O que está
 > marcado como CONFIRMADO foi reproduzido rodando o arquivo, não deduzido do código.
 
@@ -10,7 +10,7 @@
 
 | Arquivo | O que é |
 |---|---|
-| `Central Pessoal Inteligente.pdf` (38 pág.) | **Prompt mestre.** 59 etapas, modelo de dados, ordem obrigatória de execução |
+| `Rotina.pdf` (38 pág.) | **Prompt mestre.** 59 etapas, modelo de dados, ordem obrigatória de execução |
 | `PROMPT — UI-UX DESIGNER…pdf` (29 pág.) | **Prompt de design.** Design system, paleta, gamificação, UX writing, visão final |
 | `00_LEIA_PRIMEIRO.md` | Índice dos quatro primeiros prompts |
 | `01_SEGURANCA_CODIGO_CLAUDE.md` | Auditoria de segurança e privacidade |
@@ -22,7 +22,7 @@
 | `07_TESTES_QA_MOBILE_CLAUDE.md` | Fluxos críticos, casos extremos, regressão |
 | `451d03fa-…png` | **Referência visual definitiva** — 10 telas com **Marina Alves**, claro e escuro |
 | `44226e37-…png` | Referência anterior — mesmas telas com a persona genérica "Alex Souza" |
-| `central-pessoal-inteligente.html` | **O protótipo.** 1.198 linhas, 71 KB, arquivo único |
+| `rotina.html` | **O protótipo.** 1.198 linhas, 71 KB, arquivo único |
 
 Não há código-fonte além do HTML. Não há `package.json`, banco, API, repositório git,
 dependências, testes nem build. **O projeto começa aqui.**

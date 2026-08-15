@@ -1,12 +1,12 @@
-# ESTADO — Central Pessoal Inteligente
+# ESTADO — Rotina
 
 > **Este é o primeiro arquivo a ler numa sessão nova.** Diz o que está pronto, o que
 > está no meio e qual é o próximo passo.
 >
 > Última atualização: **15/08/2026, 12:00** · Sessão 1
 >
-> **No ar:** [github.com/SkotAlexsander/central-pessoal](https://github.com/SkotAlexsander/central-pessoal)
-> · APK em [releases/latest](https://github.com/SkotAlexsander/central-pessoal/releases/latest)
+> **No ar:** [github.com/SkotAlexsander/rotina](https://github.com/SkotAlexsander/rotina)
+> · APK em [releases/latest](https://github.com/SkotAlexsander/rotina/releases/latest)
 >
 > ⚠️ **O repositório é público.** A pessoa real foi trocada por uma persona de
 > demonstração (**Marina Alves**, nascida em 22/03/1999) no código, nos testes e nas 32
@@ -32,7 +32,7 @@ registrado no sistema operacional e foi visto sobrevivendo ao aplicativo ser mor
 ## Como rodar
 
 ```bash
-cd "A:\central-pessoal\app"
+cd "A:\rotina\app"
 npm install          # só na primeira vez
 npm run dev          # http://localhost:5183
 
@@ -53,7 +53,7 @@ verificações contra um Android ligado) · `npm run icones:android` ·
 Para montar o APK é preciso, no ambiente:
 
 ```
-CP_KEYSTORE = C:\Users\alexs\Documents\chaves-central-pessoal\central-pessoal.jks
+CP_KEYSTORE = C:\Users\alexs\Documents\chaves-rotina\rotina.jks
 CP_SENHA    = (o conteúdo de SENHA.txt, na mesma pasta)
 ```
 
@@ -75,7 +75,7 @@ Nesta máquina o Node não está no PATH do Bash — chamar por
 |---|---|
 | `tsc --noEmit`, modo estrito | limpo |
 | Bancada do núcleo (Vitest, sem navegador) | **393 testes** |
-| **Rodando dentro de um Android** (emulador API 36) | **11/11** — abre, desenha, agenda e o alarme sobrevive |
+| **Rodando dentro de um Android** (emulador API 36) | **11/11** — abre, desenha, agenda e o alarme sobrevive. ⚠️ medido com o `appId` ANTERIOR; ver aviso abaixo |
 | Contrato do repositório no **IndexedDB real** | **16/16** em Chromium |
 | Percurso de uso em navegador | **64/64** |
 | **Desligar e ligar o aparelho** (navegador fechado, mesmo perfil em disco) | **13/13** — nada se perde |
@@ -141,9 +141,23 @@ temporizador de lembrete** — o motor recalcula, a cada tique, o que já venceu
 que está gravado. Um aviso marcado para as 09:00 com o celular desligado a noite inteira
 está lá às 10:00, quando ela liga.
 
+### ⚠️ A bancada de aparelho é anterior à troca de nome
+
+As 11 verificações no Android rodaram quando o aplicativo se chamava *Central Pessoal* e o
+`appId` era `br.com.centralpessoal.app`. Depois disso a identidade mudou para **Rotina** /
+`com.pixelmartins.rotina`, e o APK foi reconstruído.
+
+O que foi conferido no APK novo: **identidade, permissões e assinatura** — `aapt2 dump
+badging` e `apksigner verify`, tudo estático. O que **NÃO FOI POSSÍVEL VALIDAR** de novo: o
+comportamento em execução — abrir, agendar, e o alarme sobreviver ao `force-stop`.
+
+O código é o mesmo; só o nome do pacote mudou. Mas *"o código é o mesmo"* é dedução, e este
+projeto inteiro se apoia em não deduzir. **Rodar `npm run aparelho` antes de instalar no
+celular dela.**
+
 ### O aplicativo do celular — `npm run apk` · `npm run aparelho`
 
-O APK assinado está em **`Área de Trabalho\Central Pessoal - instalar no celular\`**, com
+O APK assinado está em **`Área de Trabalho\Rotina - instalar no celular\`**, com
 o passo a passo ao lado. 3,6 MB, Android 7 ou mais novo.
 
 **A falha que a auditoria de entrega achou, e que nenhuma bancada pegaria:**
@@ -379,7 +393,7 @@ do aparelho em `app/qa/saida-aparelho/`, para a conversa sobre o visual.
 | R2b | ~~Desligar o celular pode perder dado ou lembrete~~ | **Fechado e medido.** `npm run reinicio` fecha o navegador e o reabre sobre o mesmo disco: 13/13, inclusive o aviso que venceu com o aparelho desligado |
 | R3 | **Sem criptografia em repouso** | Decisão consciente do ADR-002 |
 | R4 | **Nada foi visto no celular DELA** | Reduzido, não fechado: rodou num emulador Android 16 (`npm run aparelho`, 11/11). Emulador não tem o tamanho de tela dela, nem a economia de bateria do fabricante, nem o dedo dela |
-| R6 | **A chave de assinatura é insubstituível** | `Documents\chaves-central-pessoal\`, fora do projeto e fora do Git. Perdê-la significa nunca mais poder atualizar este aplicativo sem desinstalar — o que apaga tudo |
+| R6 | **A chave de assinatura é insubstituível** | `Documents\chaves-rotina\`, fora do projeto e fora do Git. Perdê-la significa nunca mais poder atualizar este aplicativo sem desinstalar — o que apaga tudo |
 | R5 | Os pesos da prioridade são um primeiro calibre | Já sobreviveram a um ajuste guiado por teste |
 
 ---

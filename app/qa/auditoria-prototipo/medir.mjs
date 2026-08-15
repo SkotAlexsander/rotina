@@ -1,4 +1,4 @@
-// Mede o protótipo atual da Central Pessoal Inteligente num Chromium real.
+// Mede o protótipo atual da Rotina num Chromium real.
 // Roda de dentro do repo mestre (que tem o playwright instalado).
 import { chromium } from 'playwright';
 import { pathToFileURL, fileURLToPath } from 'node:url';

@@ -214,7 +214,7 @@ console.log('\n=== O CELULAR DESLIGOU: navegador fechado e reaberto ===');
   const avisosVivos = await p.evaluate(async () => {
     const abrir = () =>
       new Promise((resolve, reject) => {
-        const req = indexedDB.open('central-pessoal');
+        const req = indexedDB.open('rotina');
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });

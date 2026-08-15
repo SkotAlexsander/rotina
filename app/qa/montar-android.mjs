@@ -25,6 +25,13 @@
  *  5. **`android:supportsRtl="false"`** — o app é só em português. Declarar
  *     suporte a escrita da direita para a esquerda sem nunca ter testado é
  *     prometer o que não se mediu.
+ *  6. **a configuração de assinatura**, lendo chave e senha do AMBIENTE.
+ *
+ * A nº 6 entrou aqui depois de o aviso do topo se cumprir na prática: ela
+ * estava escrita à mão no `build.gradle`, um `cap add android` recriou o
+ * arquivo, e a assinatura sumiu **em silêncio** — o build continuaria
+ * passando e cuspindo um APK que o Android recusa instalar. Decisão que não
+ * está neste script é decisão que a ferramenta apaga.
  *
  *   node qa/montar-android.mjs
  */
@@ -123,6 +130,73 @@ const feito = [];
     }
   }
   feito.push(`tela de abertura em XML (${removidos} PNG do Capacitor removidos)`);
+}
+
+// ────────────────────────────────────── 4. a assinatura ────
+{
+  const caminho = join(raiz, 'android', 'app', 'build.gradle');
+  let g = await readFile(caminho, 'utf8');
+
+  if (!g.includes('signingConfigs')) {
+    const bloco = `    /*
+     * A ASSINATURA.
+     *
+     * Nem a chave nem a senha moram neste repositório — as duas vêm de FORA,
+     * por variável de ambiente. Um projeto que carrega a própria chave é um
+     * projeto em que qualquer cópia do código publica atualização no nome de
+     * outra pessoa.
+     *
+     * A chave é a MESMA para sempre: o Android recusa instalar por cima uma
+     * versão assinada por chave diferente, e a única saída seria desinstalar —
+     * levando junto tudo o que a pessoa tiver escrito.
+     *
+     *   CP_KEYSTORE  caminho do .jks
+     *   CP_SENHA     senha do armazenamento e da chave
+     *
+     * Sem as duas, o build de release sai SEM assinatura, em vez de falhar de
+     * um jeito confuso — quem monta vê o aviso e sabe o que faltou.
+     */
+    signingConfigs {
+        release {
+            def arquivo = System.getenv("CP_KEYSTORE")
+            def senha = System.getenv("CP_SENHA")
+            if (arquivo && senha && file(arquivo).exists()) {
+                storeFile file(arquivo)
+                storePassword senha
+                keyAlias "rotina"
+                keyPassword senha
+            } else {
+                println "AVISO: CP_KEYSTORE/CP_SENHA ausentes — o APK sairá SEM assinatura de release."
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (System.getenv("CP_KEYSTORE") && System.getenv("CP_SENHA")) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }`;
+
+    const original = `    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }`;
+
+    if (!g.includes(original)) {
+      throw new Error(
+        'o bloco buildTypes do Capacitor mudou de forma — abra o build.gradle e refaça este trecho à mão',
+      );
+    }
+    g = g.replace(original, bloco);
+    await writeFile(caminho, g);
+    feito.push('assinatura de release lendo CP_KEYSTORE/CP_SENHA do ambiente');
+  }
 }
 
 console.log('Projeto Android ajustado:');

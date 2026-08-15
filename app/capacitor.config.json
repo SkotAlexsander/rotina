@@ -1,6 +1,6 @@
 {
-  "appId": "br.com.centralpessoal.app",
-  "appName": "Central Pessoal",
+  "appId": "com.pixelmartins.rotina",
+  "appName": "Rotina",
   "webDir": "dist",
   "android": {
     "allowMixedContent": false

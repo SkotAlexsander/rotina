@@ -14,7 +14,7 @@ import type { EstadoDominio } from '@nucleo/tipos';
 import { NOMES_COLECOES } from './repositorio';
 import { VERSAO_ESQUEMA, completarEstado, migrarConteudo } from './migracoes';
 
-export const MARCA_DO_ARQUIVO = 'central-pessoal-inteligente';
+export const MARCA_DO_ARQUIVO = 'rotina';
 
 export interface Envelope {
   aplicativo: string;
@@ -44,10 +44,10 @@ export function paraJSON(estado: EstadoDominio, agora: Date): string {
   return JSON.stringify(montarEnvelope(estado, agora), null, 2);
 }
 
-/** `central-pessoal-2026-08-14.json` — ordenável por nome, que é o que se quer. */
+/** `rotina-2026-08-14.json` — ordenável por nome, que é o que se quer. */
 export function nomeDoArquivo(agora: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
-  return `central-pessoal-${agora.getFullYear()}-${p(agora.getMonth() + 1)}-${p(agora.getDate())}.json`;
+  return `rotina-${agora.getFullYear()}-${p(agora.getMonth() + 1)}-${p(agora.getDate())}.json`;
 }
 
 // ────────────────────────────────────────────────────────── importar ────
@@ -83,11 +83,11 @@ export function lerEnvelope(texto: string): ResultadoImportacao {
   try {
     bruto = JSON.parse(texto);
   } catch {
-    return { ok: false, erro: 'Este arquivo não é um backup da Central Pessoal.' };
+    return { ok: false, erro: 'Este arquivo não é um backup da Rotina.' };
   }
 
   if (typeof bruto !== 'object' || bruto === null || Array.isArray(bruto)) {
-    return { ok: false, erro: 'Este arquivo não é um backup da Central Pessoal.' };
+    return { ok: false, erro: 'Este arquivo não é um backup da Rotina.' };
   }
   const envelope = bruto as Partial<Envelope>;
 
@@ -104,7 +104,7 @@ export function lerEnvelope(texto: string): ResultadoImportacao {
       ok: false,
       erro:
         'Este backup foi feito por uma versão mais nova do aplicativo. ' +
-        'Atualize a Central Pessoal antes de importar.',
+        'Atualize a Rotina antes de importar.',
     };
   }
 

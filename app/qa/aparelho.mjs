@@ -37,7 +37,7 @@ const execFileAsync = promisify(execFile);
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const saida = join(raiz, 'qa', 'saida-aparelho');
 const ADB = process.env.ADB ?? 'A:\\Dev\\Android\\Sdk\\platform-tools\\adb.exe';
-const PACOTE = 'br.com.centralpessoal.app';
+const PACOTE = 'com.pixelmartins.rotina';
 const ATIVIDADE = `${PACOTE}/.MainActivity`;
 
 const falhas = [];
@@ -144,11 +144,27 @@ console.log('=== 1. O APLICATIVO DE ENTREGA ABRE (sem permissão de internet) ==
   writeFileSync(join(saida, '01-abertura.png'), execFileSync(ADB, ['exec-out', 'screencap', '-p'], { maxBuffer: 64 * 1024 * 1024 }));
 
   const textos = [...arvore.matchAll(/text="([^"]+)"/g)].map((m) => m[1]);
-  const daMarina = textos.some((t) =>
-    /Central Pessoal|Pular por enquanto|Come[çc]ar|Hoje|Tarefas|Agenda|Adicionar|Marina/i.test(t),
+  const temTextoDeApp = textos.some((t) =>
+    /Rotina|Pular por enquanto|Come[çc]ar|Hoje|Tarefas|Agenda|Adicionar/i.test(t),
   );
-  ok('e o que está na tela é a interface DO APLICATIVO, não uma caixa do sistema',
-    daMarina, daMarina ? textos.slice(0, 4).join(' · ') : `só encontrei: ${textos.slice(0, 5).join(' · ')}`);
+  ok('o que está na tela é interface de aplicativo, não uma caixa do sistema',
+    temTextoDeApp,
+    temTextoDeApp ? textos.slice(0, 4).join(' · ') : `só encontrei: ${textos.slice(0, 5).join(' · ')}`);
+
+  /*
+   * E é ESTE aplicativo, não um homônimo.
+   *
+   * A verificação acima quase deixou passar uma troca de identidade: quando o
+   * `appId` mudou, a versão ANTIGA continuou instalada no emulador — mesmo
+   * nome, mesma tela, mesmo texto em português. A árvore de interface dizia
+   * "é um aplicativo" e estava certa; não dizia **qual**.
+   *
+   * O que responde isso é o pacote em primeiro plano, que é a identidade que o
+   * sistema operacional usa e a única que não dá para confundir.
+   */
+  const emFoco = pacoteEmPrimeiroPlano();
+  ok('e é ESTE aplicativo em primeiro plano, não um homônimo instalado antes',
+    emFoco === PACOTE, `em foco: ${emFoco || 'não identificado'}`);
 
   /*
    * Erro do APLICATIVO e ruído do MOTOR são coisas diferentes, e misturar os
@@ -169,8 +185,15 @@ console.log('=== 1. O APLICATIVO DE ENTREGA ABRE (sem permissão de internet) ==
    * engole um defeito de verdade — e ninguém descobre, porque o placar diz
    * "passou".
    */
+  /*
+   *   · `ActivityManager: NN% pid/pacote:` — não é erro, é o **relatório de uso
+   *     de CPU** que o Android despeja quando a máquina está lenta. Ele cita o
+   *     pacote de todo mundo que estava rodando, então casa com o filtro por
+   *     nome do aplicativo sem ter nada a ver com defeito. Num emulador com
+   *     vídeo por software ele aparece o tempo todo.
+   */
   const RUIDO_CONHECIDO =
-    /EGL_emulation|eglMakeCurrent|OpenGLRenderer|disk_cache|simple_index_file|simple_backend_impl|Code Cache|Unable to create cache/;
+    /EGL_emulation|eglMakeCurrent|OpenGLRenderer|disk_cache|simple_index_file|simple_backend_impl|Code Cache|Unable to create cache|ActivityManager:\s+\d+% \d+\//;
 
   const doAplicativo = adb('logcat', '-d', '-t', '400', '*:E')
     .split('\n')
@@ -202,7 +225,17 @@ console.log('\n=== 2. O ALARME É REGISTRADO NO ANDROID, NÃO NO APLICATIVO ==='
    * tela para criar a tarefa sem tocar no aparelho com o dedo.
    */
   const apkDebug = join(raiz, 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
-  shell(`pm uninstall ${PACOTE}`);
+  /*
+   * Desinstalar antes é obrigatório, e não higiene: o de entrega e o de bancada
+   * são assinados por chaves diferentes, e o Android recusa substituir um
+   * aplicativo por outro de assinatura diferente. A recusa vem sem motivo
+   * escrito — só "failed to install" e uma linha em branco.
+   */
+  try {
+    shell(`pm uninstall ${PACOTE}`);
+  } catch {
+    /* não estava instalado */
+  }
   adb('install', '-r', apkDebug);
 
   // no Android 13+ a permissão de notificação nasce negada
@@ -436,6 +469,23 @@ async function abrirTela(endereco) {
     },
     fechar: () => ws.close(),
   };
+}
+
+/**
+ * Qual pacote está em primeiro plano agora.
+ *
+ * É a identidade que o sistema operacional usa — imune a dois aplicativos com
+ * o mesmo nome, o mesmo ícone e a mesma tela, que foi exatamente o caso quando
+ * o `appId` mudou e a versão anterior continuou instalada.
+ */
+function pacoteEmPrimeiroPlano() {
+  try {
+    const dump = shell('dumpsys activity activities | grep -m1 mResumedActivity');
+    const achado = dump.match(/\s([a-z][\w.]+)\/[\w.]+/i);
+    return achado ? achado[1] : '';
+  } catch {
+    return '';
+  }
 }
 
 /** A árvore de interface do que está na tela agora, em XML. */

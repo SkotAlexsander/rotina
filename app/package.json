@@ -1,9 +1,9 @@
 {
-  "name": "central-pessoal-inteligente",
+  "name": "rotina",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Central Pessoal Inteligente — agenda, tarefas, projetos e lembretes num só lugar. Dados no aparelho, sem servidor.",
+  "description": "Rotina — agenda, tarefas, projetos e lembretes num só lugar. Dados no aparelho, sem servidor.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
