@@ -3,7 +3,16 @@
 > **Este é o primeiro arquivo a ler numa sessão nova.** Diz o que está pronto, o que
 > está no meio e qual é o próximo passo.
 >
-> Última atualização: **15/08/2026, 04:45** · Sessão 1
+> Última atualização: **15/08/2026, 12:00** · Sessão 1
+>
+> **No ar:** [github.com/SkotAlexsander/central-pessoal](https://github.com/SkotAlexsander/central-pessoal)
+> · APK em [releases/latest](https://github.com/SkotAlexsander/central-pessoal/releases/latest)
+>
+> ⚠️ **O repositório é público.** A pessoa real foi trocada por uma persona de
+> demonstração (**Marina Alves**, nascida em 22/03/1999) no código, nos testes e nas 32
+> imagens. Antes disso, o nome completo e a data de nascimento dela estavam nos testes e
+> o primeiro nome aparecia em quase toda captura de tela. **Não reintroduzir dado real
+> em arquivo versionado.**
 
 ---
 
