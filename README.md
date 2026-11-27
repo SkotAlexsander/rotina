@@ -1,237 +1,76 @@
 # Rotina
 
-**Agenda, tarefas, projetos e lembretes num aplicativo só — que funciona sem internet,
-sem conta, sem servidor, e cujos dados nunca saem do aparelho.**
+Agenda, tarefas, projetos e lembretes num app só, em português, que funciona sem internet, sem conta e sem servidor. Android e web saem do mesmo código.
 
-Feito para uma estudante de medicina brasileira, em português, para celular.
-Aplicativo Android instalável e aplicativo web, do mesmo código.
+**Estado:** parado (desde ago/2026) · última mudança real: 15/08/2026 (`298b192`, "Central Pessoal Inteligente vira Rotina")
 
-[![baixar o APK](https://img.shields.io/badge/baixar-APK%20assinado-2F6B5C?style=for-the-badge)](../../releases/latest)
+[Baixar o APK assinado](https://github.com/SkotAlexsander/rotina/releases/latest)
 
-<p align="center">
-  <img src="docs/imagens/01-hoje-escuro.png" width="240" alt="Tela Hoje, tema escuro">
-  <img src="docs/imagens/03-agenda.png" width="240" alt="Agenda do dia e do mês">
-  <img src="docs/imagens/04-escrever-solto.png" width="240" alt="Escrever solto: a frase vira rascunho">
-</p>
-
----
-
-## O que ele faz
-
-| | |
-|---|---|
-| **Hoje** | o dia dela em uma tela: progresso real, o que passou do prazo, o que vem agora, e *"quanto tempo você tem?"* — que responde com o que cabe |
-| **Tarefas** | prioridade calculada (importância × gravidade × prazo × duração) que **explica o motivo em português**, lembretes, notas presas, dependências, adiar sem culpa |
-| **Agenda** | semana, dia e mês, conflito de horário por sobreposição real, tempo livre, e *"organizar meu dia"* com prévia antes de mexer em nada |
-| **Escrever solto** | *"amanhã revisar Farmacologia às 19h"* vira rascunho — e a tela mostra o que **não** entendeu, e não cria nada sem confirmação |
-| **Modo Foco** | cronômetro que lê o relógio em vez de contar, alarme com 5 sons à escolha, e nada se perde ao trocar de aba |
-| **Progresso, Conquistas, Histórico** | 22 conquistas, sem XP e sem nível; média só sobre dia com registro; 400 dias de histórico e nem um a mais |
+## Prints
 
 <p align="center">
-  <img src="docs/imagens/02-tarefas.png" width="200" alt="Lista de tarefas com filtros">
-  <img src="docs/imagens/05-modo-foco.png" width="200" alt="Modo Foco">
-  <img src="docs/imagens/06-progresso.png" width="200" alt="Progresso da semana">
-  <img src="docs/imagens/09-notas.png" width="200" alt="Notas">
+  <img src="docs/prints/rotina-celular-abertura.webp" width="240" alt="Primeira abertura, no celular (400 px)">
+  <img src="docs/prints/rotina-celular-hoje.webp" width="240" alt="Tela Hoje vazia, no celular (400 px)">
 </p>
 
----
+![Tela Hoje no computador (1440×900)](docs/prints/rotina-desktop-hoje.webp)
 
-## As três coisas que este projeto trata como não-negociáveis
+Tirados em 27/11/2026 com `npm run dev`, app vazio (ele não vem com dado nenhum). A barra lateral ainda diz **"Central Pessoal"**, o nome antigo (`app/src/ui/Casca.tsx`). As telas cheias, com a persona de demonstração, estão em [`docs/imagens/`](docs/imagens/).
 
-### 1. Nada se perde quando o celular desliga
+## O que tem pronto
 
-Recarregar a página não prova nada sobre um aparelho **desligado** — o processo do
-navegador, a aba e a memória continuam vivos. Por isso existe uma bancada que **fecha o
-navegador inteiro e o abre de novo sobre o mesmo disco**:
+Conferido no código (`app/src/`) e no [`ESTADO.md`](ESTADO.md):
 
-```bash
-npm run reinicio
-```
+- Telas: Hoje, Tarefas, Agenda (dia, semana, mês), Caixa de entrada, Escrever solto, Notas, Projetos, Modo Foco, Datas importantes, Progresso, Histórico, Conquistas, Perfil, Avisos, Busca e a primeira abertura (onboarding).
+- Prioridade calculada que explica o motivo em português (`src/nucleo/prioridade.ts`).
+- "Escrever solto": frase vira rascunho por padrões locais, não é IA (`src/nucleo/interpretar.ts`).
+- Dados no IndexedDB do aparelho, com cópia para baixar e restaurar.
+- Lembrete com o app fechado no Android, via alarme do sistema (Capacitor Local Notifications).
+- Funciona offline (service worker).
+- Bancada: testes do núcleo em Vitest, contrato do IndexedDB, percurso em navegador, responsividade, reinício do aparelho.
 
-Ela verifica que a tarefa pendente volta, que a concluída volta **concluída**, que a nota,
-o histórico, as conquistas e o tema voltam, que a apresentação inicial **não** volta — e a
-mais difícil: **o lembrete das 09:00 que venceu com o aparelho desligado a noite inteira
-está esperando às 10:00**, quando ela liga.
+## Onde parou e próximo passo
 
-Isso funciona porque **não existe temporizador de lembrete**. O motor recalcula, a cada
-tique, o que já venceu segundo o que está gravado. Quem agenda com `setTimeout` perde o
-alarme no desligamento e ele nunca mais toca.
+Do `ESTADO.md` (15/08/2026): o código está completo menos **anexos**. O que falta não é código:
 
-### 2. O lembrete toca com o aplicativo fechado — e isso foi medido, não prometido
+1. Rodar `npm run aparelho` de novo: as 11 verificações no Android são de antes da troca de nome para Rotina. O APK novo só foi conferido de forma estática.
+2. Instalar no celular de quem vai usar e usar por uma semana.
+3. Ligar um lembrete para dois minutos, trancar o celular e esperar tocar.
+4. Anexos, se fizer falta.
+5. Trocar o "Central Pessoal" que sobrou na barra lateral.
 
-Durante boa parte do projeto a documentação dizia que o aviso com o app fechado *"só o APK
-resolve"*. **Está certo e é incompleto**, e a diferença quase passou:
+## Como rodar
 
-> Dentro de um APK, o app continua sendo uma **WebView**. Quando a pessoa fecha o
-> aplicativo, o processo morre e o service worker morre junto. O WebView do Android não
-> acorda service worker em segundo plano. Um APK feito só empacotando o site teria
-> **exatamente o mesmo alcance do navegador** — com o agravante de agora *parecer* que
-> resolveu.
-
-O que resolve é registrar o aviso no **AlarmManager do Android**: o alarme mora no sistema
-operacional, não no aplicativo, e o próprio sistema o reagenda depois de um reinício.
-
-Está em duas metades, e a divisão é a do projeto inteiro:
-[`nucleo/agendamentoNativo.ts`](app/src/nucleo/agendamentoNativo.ts) decide **quais**
-alarmes deveriam existir (puro, sem plugin, 15 testes) e
-[`servicos/agendadorNativo.ts`](app/src/servicos/agendadorNativo.ts) conversa com o
-Android.
-
-Três detalhes que só aparecem olhando o alarme do sistema de perto:
-
-- **o horário de silêncio é aplicado ao AGENDAR**, porque o alarme do sistema não reavalia
-  nada — tocaria às 3 da manhã e acordaria a pessoa;
-- **cada sincronização cancela o que não vale mais**, senão adiar uma prova três vezes
-  deixaria três alarmes tocando em dias diferentes;
-- **`USE_EXACT_ALARM`**, porque do Android 14 em diante a outra permissão nasce negada e o
-  lembrete das 07:00 chegaria "em algum momento da manhã".
-
-E foi verificado **dentro de um Android**, não deduzido:
-
-```bash
-npm run aparelho
-```
-
-<p align="center">
-  <img src="docs/imagens/12-no-android.png" width="230" alt="O aplicativo rodando num Android">
-</p>
-
-A bancada instala o APK assinado, abre o aplicativo, confere na **árvore de interface**
-que o que está na tela é o produto (e não uma caixa do sistema), cria uma tarefa com
-lembrete, confirma o alarme no `dumpsys alarm` — e então **mata o aplicativo à força** e
-confirma que o alarme continua registrado. É essa última linha que sustenta a promessa.
-
-### 3. Os dados são dela, e isso é garantido pelo sistema — não pelo nosso código
-
-- **O aplicativo não pede permissão de INTERNET.** Ela não está declarada no manifesto. O
-  Android não deixaria o app acessar a rede nem se o código tentasse. Tipografia, ícones e
-  sons vêm dentro do arquivo; os 5 sons do alarme são **sintetizados** com Web Audio, e não
-  tocados de arquivo.
-- **Sem cópia automática no Google Drive** (`allowBackup="false"`). O padrão do Android
-  mandaria a agenda, as notas e o histórico dela para a nuvem sem ninguém pedir. Quem faz
-  cópia é ela, no Perfil, num arquivo JSON que ela vê.
-- **Sem conta e sem servidor.** Tudo em IndexedDB, atrás de uma porta `Repositorio`.
-
----
-
-## Como é feito por dentro
-
-```
-src/nucleo/       o domínio PURO — sem DOM, sem I/O, sem relógio.
-                  toda função recebe `agora: Date` como argumento; é isso que
-                  torna data, prioridade e notificação testáveis de verdade
-src/dados/        porta Repositorio · IndexedDB · repositório em memória ·
-                  migrações versionadas · exportar/importar/apagar
-src/servicos/     relógio, som, foto, notificação, alarme do Android
-src/telas/        15 telas
-src/ui/           componentes e tokens
-qa/               as bancadas: navegador, banco real, desligamento, aparelho
-```
-
-**Vite 7 · React 19 · TypeScript estrito.** Em produção o pacote inteiro é `react` +
-`react-dom` — nenhuma outra dependência, `npm audit` limpo. 378 KB, 115 KB comprimido.
-
-Três decisões que valem ser conhecidas antes de ler o código:
-
-- **data civil é texto `AAAA-MM-DD`**, e `new Date('2026-08-15')` é **proibido** no projeto
-  (interpreta como UTC e volta um dia em quase todo fuso do Brasil). Só
-  `new Date(ano, mes-1, dia)`;
-- **o assistente não é IA, e a tela não diz que é.** É um interpretador determinístico de
-  padrões de português rodando no aparelho ([ADR-005](docs/decisoes/ADR-005-assistente.md));
-  a tela se chama "Escrever solto";
-- **conquistas sim, XP e nível não.**
-
-Toda decisão dessas está escrita, com a alternativa que foi descartada e o motivo, em
-[`docs/decisoes/`](docs/decisoes/).
-
----
-
-## Verificação
-
-```bash
-npm run verificar   # tipos + 408 testes + banco real + navegador + desligamento
-npm run aparelho    # as 11 verificações contra um Android ligado
-```
-
-| | |
-|---|---|
-| Testes do núcleo (Vitest, sem navegador) | **408** |
-| Percurso de uso em Chromium real | **64** |
-| Contrato do repositório no **IndexedDB de verdade** | **16** |
-| Desligar e ligar o aparelho | **13** |
-| **Rodando dentro de um Android** | **11** |
-| Responsividade: 12 larguras × 2 temas × 15 telas | **360** combinações, zero rolagem horizontal |
-| Alvos de toque | nenhum abaixo de 44×44px |
-| Contraste de texto | WCAG AA nos dois temas |
-
-Há **uma exceção declarada**, e ela é impressa toda vez que a bancada roda: a célula da
-grade do mês usa o mínimo de **24px** de largura (WCAG 2.2 AA) em vez de 44, porque sete
-colunas de 44px precisam de 308px e um aparelho de 320px não tem. A altura segue em 44.
-
-> O ponto de partida foi um protótipo HTML que **parecia** pronto: recarregar apagava tudo,
-> o progresso era fixo em 72% com 2 de 6 tarefas feitas, o assistente respondia igual a
-> qualquer entrada, e nenhum dia do calendário era clicável. Os **10 defeitos foram
-> reproduzidos num Chromium real antes de qualquer linha ser escrita** — não deduzidos da
-> leitura do código. Estão em [`docs/00-AUDITORIA.md`](docs/00-AUDITORIA.md).
->
-> E a bancada já se enganou sozinha três vezes. A mais recente: a prova de "a tela não
-> está em branco" contava **cores distintas** no screenshot e passou com folga numa tela
-> onde só havia uma caixa de erro do emulador por cima do aplicativo. Quando um medidor e
-> um achado discordam, **desconfie do medidor primeiro**.
-
----
-
-## Rodar
+Node 20+.
 
 ```bash
 cd app
 npm install
 npm run dev          # http://localhost:5183
+npm run verificar    # tipos + testes + banco + navegador + reinício
+npm run apk          # APK assinado (precisa de CP_KEYSTORE e CP_SENHA no ambiente)
 ```
 
-Precisa de Node 20+.
+O projeto Android é gerado, não versionado. A ordem para montar o APK está em [`docs/README-detalhado.md`](docs/README-detalhado.md#montar-o-apk). O Gradle 8 precisa do JDK 21.
 
-### Montar o APK
+## Stack e pastas
 
-O projeto Android é **gerado**, não versionado — o que está no repositório são as decisões
-que o geram, para que um `npx cap add android` não as apague em silêncio:
+React 19 + TypeScript + Vite · Capacitor 8 (Android) · IndexedDB · Vitest + Playwright na bancada. Sem roteador e sem biblioteca de estado.
 
-```bash
-cd app
-npx cap add android          # cria android/ com os padrões do Capacitor
-npm run android:ajustar      # tira INTERNET e a cópia na nuvem, põe o alarme exato
-npm run icones:android       # ícones e tela de abertura a partir do mesmo SVG do app web
-npm run apk                  # o APK assinado
+```text
+app/src/nucleo/    regras puras: agenda, prioridade, recorrência, lembretes
+app/src/dados/     IndexedDB, migrações, cópia de segurança
+app/src/telas/     as telas
+app/src/servicos/  alarme nativo, som, foto, relógio
+app/qa/            bancada (medir, banco, reinício, aparelho, apk)
+docs/              decisões (ADR), auditoria, imagens, README detalhado
+ESTADO.md          o primeiro arquivo a ler numa sessão nova
 ```
 
-A assinatura vem de **fora do repositório**, por variável de ambiente — chave e senha nunca
-entram no controle de versão:
+## Mais detalhes
 
-```
-CP_KEYSTORE=/caminho/da/chave.jks
-CP_SENHA=a-senha
-```
+O README completo anterior (as três garantias, como é feito, a verificação) está em [`docs/README-detalhado.md`](docs/README-detalhado.md).
 
-Sem elas, o build **avisa e sai sem assinatura**, em vez de falhar de um jeito confuso.
+## Licença
 
-O Gradle 8 precisa de **JDK 21**; o JDK que vem no Android Studio é o 25 e é recusado com
-*"Unsupported class file major version 69"*.
-
----
-
-## Estado
-
-O produto está inteiro e sem defeito conhecido. Falta **anexos** (arquivo preso a uma
-tarefa) — o item mais caro do material original e o de menor uso num app de rotina, porque
-guardar arquivo compete pela mesma cota onde moram todos os dados dela.
-
-E falta a única coisa que bancada nenhuma faz: **usar por uma semana no celular de
-verdade**. O emulador prova que o aplicativo funciona; não prova que ele serve.
-
-O estado completo, com o que está provado e com o que não está, fica em
-[`ESTADO.md`](ESTADO.md) — é o primeiro arquivo a ler.
-
----
-
-*As imagens mostram uma persona de demonstração. O aplicativo não vem com dado nenhum:
-abre vazio e é preenchido por quem usa.*
+MIT ([`LICENSE`](LICENSE)). As imagens mostram uma persona de demonstração; o app abre vazio.
